@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Kerst Dobbelspel</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Crimson+Text:ital,wght@0,400;0,700;1,400&display=swap');
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.sheet { width: 297mm; height: 210mm; display: grid; grid-template-columns: repeat(4, 63mm);
+  grid-template-rows: repeat(2, 88mm); column-gap: 8mm; row-gap: 10mm; justify-content: center; align-content: center;
+  page-break-after: always; break-after: page; }
+.sheet:last-child { page-break-after: auto; break-after: auto; }
+.card { width: 63mm; height: 88mm; background: #151515; border-radius: 3mm; padding: 2.6mm; outline: 0.2mm dashed #bbb; outline-offset: 1.2mm; }
+.frame { height: 100%; border-radius: 1.6mm; padding: 1.6mm; display: flex; flex-direction: column; gap: 1.2mm;
+  background: linear-gradient(160deg, var(--l), var(--c) 55%, var(--l)); position: relative; overflow: hidden; }
+.frame::before { content: "❄ ❅ ❆ ❄ ❅ ❆ ❄ ❅ ❆"; position: absolute; inset: 0; font-size: 7pt; color: rgba(255,255,255,.18);
+  letter-spacing: 3mm; line-height: 9mm; word-spacing: 2mm; white-space: normal; padding: 1mm; pointer-events: none; }
+.titlebar, .typeline { position: relative; background: linear-gradient(#fbf6ea, #e6dcc4); border: 0.35mm solid #3b2f22;
+  border-radius: 1.4mm; padding: 0.6mm 1.8mm; display: flex; justify-content: space-between; align-items: center;
+  box-shadow: 0 0.3mm 0.6mm rgba(0,0,0,.35); }
+.name { font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 9pt; color: #1b1b1b; white-space: nowrap; overflow: hidden; flex: 1; min-width: 0; }
+.pip { width: 4.6mm; height: 4.6mm; border-radius: 50%; background: var(--c); color: #fff; font-size: 7pt;
+  display: flex; align-items: center; justify-content: center; border: 0.3mm solid #222; flex: none; }
+.cat-iedereen .pip { color: #222; }
+.art { position: relative; height: 29mm; border: 0.4mm solid #3b2f22; border-radius: 0.8mm; display: flex; align-items: center;
+  justify-content: center; overflow: hidden;
+  background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.55), transparent 40%),
+              radial-gradient(circle at 70% 80%, #0d3b22, transparent 60%),
+              linear-gradient(135deg, #0f4d2b, #7a1418); }
+.art::after { content: "✦  ·  ❄  ·  ✦  ·  ❄  ·  ✦"; position: absolute; top: 1mm; left: 0; right: 0; text-align: center;
+  color: rgba(255,255,255,.7); font-size: 6pt; letter-spacing: 0.5mm; }
+.art span { font-size: 40pt; filter: drop-shadow(0 1mm 1mm rgba(0,0,0,.5)); line-height: 1; }
+.bigtxt { font-family: 'Cinzel', Georgia, serif; font-size: 34pt; color: #fff; text-shadow: 0 0 2mm #d4af37, 0 0.5mm 1mm #000; }
+.typeline { font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 6.8pt; color: #2a2a2a; }
+.textbox { position: relative; flex: 1; min-height: 0; background: #fbf7ee; border: 0.35mm solid #3b2f22; border-radius: 0.8mm;
+  padding: 1.4mm 1.8mm; overflow: hidden; display: flex; align-items: center; }
+.fit { width: 100%; font-family: 'Crimson Text', Georgia, serif; font-size: 10pt; line-height: 1.18; color: #1b1b1b; }
+.trigger { font-style: italic; border-bottom: 0.25mm solid #d6c9a8; padding-bottom: 0.8mm; margin-bottom: 0.8mm; }
+.trigger b { font-style: normal; color: var(--c); }
+.roll { display: flex; gap: 1.2mm; align-items: baseline; margin-top: 0.8mm; }
+.roll span { flex: none; font-weight: 700; font-size: .85em; color: #fff; border-radius: 0.8mm; padding: 0 1mm; }
+.roll.lo span { background: #a3161a; } .roll.hi span { background: #1f6b34; }
+.note { font-style: italic; font-size: .82em; margin-top: 1mm; color: #555; }
+.footer { position: relative; text-align: center; font-family: 'Cinzel', Georgia, serif; font-size: 5pt; color: #fff;
+  text-shadow: 0 0 1mm #000; margin-top: -0.4mm; }
+.cat-gok .frame::before { color: rgba(212,175,55,.25); }
+
+:root { --bg:#0f1316; --panel:#1a2026; --line:#2c353d; --txt:#e9ecef; --mut:#9aa6b0; --acc:#d4af37; --z:1; }
+html, body { margin:0; background:var(--bg); color:var(--txt); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+body { padding: 0 16px 48px; max-width: 1100px; margin: 0 auto; }
+header { padding: 22px 0 8px; }
+h1 { font-family:'Cinzel', Georgia, serif; font-size: 26px; margin: 0; color: var(--acc); }
+.sub { color: var(--mut); margin: 4px 0 0; font-size: 14px; }
+.links { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.links a { color: var(--txt); text-decoration:none; background:var(--panel); border:1px solid var(--line); padding:8px 12px; border-radius:10px; font-size:14px; }
+.rules, .sum { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin-top:14px; font-size:15px; line-height:1.45; }
+.rules summary, .sum summary { cursor:pointer; font-weight:600; }
+.rules ol { padding-left: 20px; }
+.sum table { width:100%; border-collapse:collapse; margin-top:8px; }
+.sum td { padding:5px 0; border-bottom:1px solid var(--line); } .sum td:last-child { text-align:right; font-variant-numeric: tabular-nums; }
+.sum tr:last-child td { border:0; font-weight:700; }
+.sum i, .chip i { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--c); margin-right:8px; border:1px solid #fff4; }
+.controls { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 12px 0 10px; margin-top: 6px; }
+.search { width:100%; box-sizing:border-box; font-size:16px; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--panel); color:var(--txt); }
+.chips { display:flex; gap:6px; overflow-x:auto; padding-top:10px; scrollbar-width:none; }
+.chips::-webkit-scrollbar { display:none; }
+.chip { flex:none; font:inherit; font-size:14px; color:var(--txt); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:6px 12px; cursor:pointer; }
+.chip b { color: var(--mut); font-weight:600; margin-left:4px; }
+.chip.on { border-color: var(--acc); background:#2a2614; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px 12px; }
+.item { all: unset; cursor:pointer; position:relative; display:flex; justify-content:center; }
+.item .cw { width: calc(63mm * var(--z)); height: calc(88mm * var(--z)); }
+.item .card { zoom: var(--z); outline: none; box-shadow: 0 4px 14px #0008; }
+.cnt { position:absolute; top:-6px; right:-4px; background:var(--acc); color:#1a1400; font-weight:800; font-size:13px; border-radius:999px; padding:2px 8px; box-shadow:0 2px 6px #0009; }
+.item[hidden] { display: none; }
+.item:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; border-radius: 12px; }
+.empty { color: var(--mut); text-align:center; padding: 30px 0; display:none; }
+.modal { position:fixed; inset:0; background:#000d; display:none; flex-direction:column; align-items:center; justify-content:center; z-index:20; padding:16px; box-sizing:border-box; }
+.modal.open { display:flex; }
+.modal .big .card { outline:none; box-shadow: 0 10px 40px #000; }
+.modal .info { max-width: 420px; width:100%; margin-top:12px; color:var(--txt); font-size:15px; line-height:1.45; text-align:center; }
+.modal .info .n { color:var(--acc); font-weight:700; }
+.nav { display:flex; gap:10px; margin-top:12px; }
+.nav button { font:inherit; font-size:15px; color:var(--txt); background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 16px; cursor:pointer; min-width:48px; }
+.close { position:absolute; top:10px; right:12px; }
+</style></head><body>
+<header>
+  <h1>🎄 Kerst Dobbelspel</h1>
+  <p class="sub">106 kaarten · 64 verschillende · tik op een kaart om hem groot te zien</p>
+  <div class="links"><a href="kaarten.pdf">⬇️ PDF om te printen</a><a href="kaarten.html">🖨️ Printversie</a></div>
+</header>
+
+<details class="rules"><summary>📜 Spelregels</summary>
+<ol>
+<li><b>Ronde 1:</b> gooi om de beurt. Bij een 1 of 6 pak je een cadeau uit het midden, tot alles verdeeld is.</li>
+<li><b>Ronde 2:</b> gooi weer om de beurt. Bij een 1 of 6 trek je een kaart en voer je hem uit.</li>
+<li>Is de tijd op? Dan houdt iedereen wat er voor zich ligt.</li>
+</ol>
+<p><b>Reacties</b> (paars) bewaar je dicht voor je, maximaal 3 tegelijk. Je speelt ze alleen bij de trigger op de kaart; daarna gaan ze weg. Op een reactie mag je weer reageren: de laatst gespeelde kaart gaat eerst.</p>
+<p><b>Alles of Niets</b>: durf je de gok niet aan? Geef de kaart aan iemand anders, die gooit dan voor zichzelf.</p>
+</details>
+<details class="sum"><summary>📊 Verdeling van de 106 kaarten</summary>
+<table><tr><td><i style='--c:#6a2c91'></i>Reactie</td><td>32</td></tr><tr><td><i style='--c:#8a5a2b'></i>Bordspel-actie</td><td>33</td></tr><tr><td><i style='--c:#1f1f1f'></i>Gok</td><td>12</td></tr><tr><td><i style='--c:#8c9ba5'></i>Iedereen</td><td>6</td></tr><tr><td><i style='--c:#1f6b34'></i>Ontvangen</td><td>9</td></tr><tr><td><i style='--c:#a3161a'></i>Geven</td><td>9</td></tr><tr><td><i style='--c:#1c4f96'></i>Ruilen</td><td>5</td></tr><tr><td>Totaal</td><td>106</td></tr></table></details>
+<div class="controls">
+  <input class="search" type="search" placeholder="Zoek een kaart…" aria-label="Zoek een kaart">
+  <div class="chips"><button class='chip on' data-f='alle'>Alle <b>106</b></button><button class='chip' data-f='reactie' style='--c:#6a2c91;--l:#b98fd6'><i></i>Reactie <b>32</b></button><button class='chip' data-f='bordspel' style='--c:#8a5a2b;--l:#d9b48a'><i></i>Bordspel <b>33</b></button><button class='chip' data-f='gok' style='--c:#1f1f1f;--l:#d4af37'><i></i>Gok <b>12</b></button><button class='chip' data-f='iedereen' style='--c:#8c9ba5;--l:#e9eef1'><i></i>Iedereen <b>6</b></button><button class='chip' data-f='ontvangen' style='--c:#1f6b34;--l:#8fcf9c'><i></i>Ontvangen <b>9</b></button><button class='chip' data-f='geven' style='--c:#a3161a;--l:#ef9a9a'><i></i>Geven <b>9</b></button><button class='chip' data-f='ruilen' style='--c:#1c4f96;--l:#90b4e8'><i></i>Ruilen <b>5</b></button></div>
+</div>
+<main class="grid"><button class="item" data-cat="reactie" data-i="0" data-search="+2 uno jij pakt een cadeau van iemand, óf iemand pakt een cadeau van jou.  jij pakt:  pak er nog 2 extra van die persoon.  iemand pakt van jou:  dat gaat niet door, en die persoon geeft jóu 1 cadeau.  stapelen:  reageert iemand met een +2, dan draait het om en wordt het +4, dan +6, enz. reactie">
+  <div class="cw">
+<div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
+  <div class="frame">
+    <div class="titlebar"><span class="name">+2</span><span class="pip">⚡</span></div>
+    <div class="art"><span><b class='bigtxt'>+2</b></span></div>
+    <div class="typeline">Reactie — Uno</div>
+    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Jij pakt een cadeau van iemand, óf iemand pakt een cadeau van jou.</div><div class="effect"><b>Jij pakt:</b> pak er nog 2 extra van die persoon.<br><b>Iemand pakt van jou:</b> dat gaat niet door, en die persoon geeft jóu 1 cadeau.<br><b>Stapelen:</b> reageert iemand met een +2, dan draait het om en wordt het +4, dan +6, enz.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×5</span></button><button class="item" data-cat="reactie" data-i="1" data-search="de rover catan iemand komt op 5 of meer cadeaus. die persoon geeft de helft van de cadeaus (naar beneden afgerond) aan iemand die jij kiest. reactie">
+  <div class="cw">
+<div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
+  <div class="frame">
+    <div class="titlebar"><span class="name">De Rover</span><span class="pip">⚡</span></div>
+    <div class="art"><span>🦝</span></div>
+    <div class="typeline">Reactie — Catan</div>
+    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Iemand komt op 5 of meer cadeaus.</div><div class="effect">Die persoon geeft de helft van de cadeaus (naar beneden afgerond) aan iemand die jij kiest.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×3</span></button><button class="item" data-cat="reactie" data-i="2" data-search="grootste riddermacht catan er wordt een rover of een iedereen-kaart gespeeld. die kaart geldt niet voor jou. reactie">
+  <div class="cw">
+<div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Grootste Riddermacht</span><span class="pip">⚡</span></div>
+    <div class="art"><span>🛡️</span></div>
+    <div class="typeline">Reactie — Catan</div>
+    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Er wordt een Rover of een Iedereen-kaart gespeeld.</div><div class="effect">Die kaart geldt niet voor jou.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×3</span></button><button class="item" data-cat="reactie" data-i="3" data-search="keer om uno iemand pakt een cadeau van jou. in plaats daarvan pak jij een cadeau van die persoon. reactie">
+  <div class="cw">
+<div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Keer Om</span><span class="pip">⚡</span></div>
+    <div class="art"><span>🔄</span></div>
+    <div class="typeline">Reactie — Uno</div>
+    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Iemand pakt een cadeau van jou.</div><div class="effect">In plaats daarvan pak jij een cadeau van die persoon.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×3</span></button><button class="item" data-cat="reactie" data-i="4" data-search="kom-vrij-kaart monopoly je moet naar de gevangenis, de put of de herberg, of je moet een cadeau weggeven. dat gebeurt niet. reactie">
+  <div class="cw">
+<div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Kom-vrij-kaart</span><span class="pip">⚡</span></div>
+    <div class="art"><span>🗝️</span></div>
+    <div class="typeline">Reactie — Monopoly</div>
+    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Je moet naar de Gevangenis, de Put of de Herberg, of je moet een cadeau weggeven.</div><div class="effect">Dat gebeurt niet.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×3</span></button><button class="item" data-cat="reactie" data-i="5" data-search="hinderlaag risk iemand doet een aanval of belegering op jou. jij gooit 2 keer. de hoogste worp telt. reactie">
+  <div class="cw">
+<div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Hinderlaag</span><span class="pip">⚡</span></div>
+    <div class="art"><span>🏹</span></div>
+    <div class="typeline">Reactie — Risk</div>
+    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Iemand doet een Aanval of Belegering op jou.</div><div class="effect">Jij gooit 2 keer. De hoogste worp telt.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×3</span></button><button class="item" data-cat="reactie" data-i="6" data-search="nee!  iemand trekt een actiekaart of speelt een reactie. die kaart heeft geen effect. reactie">
+  <div class="cw">
+<div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Nee!</span><span class="pip">⚡</span></div>
+    <div class="art"><span>🚫</span></div>
+    <div class="typeline">Reactie</div>
+    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Iemand trekt een actiekaart of speelt een reactie.</div><div class="effect">Die kaart heeft geen effect.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×2</span></button><button class="item" data-cat="reactie" data-i="7" data-search="omleiden  iemand pakt een cadeau van jou. die persoon pakt het in plaats daarvan van iemand die jij aanwijst. reactie">
+  <div class="cw">
+<div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Omleiden</span><span class="pip">⚡</span></div>
+    <div class="art"><span>↪️</span></div>
+    <div class="typeline">Reactie</div>
+    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Iemand pakt een cadeau van jou.</div><div class="effect">Die persoon pakt het in plaats daarvan van iemand die jij aanwijst.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×2</span></button><button class="item" data-cat="reactie" data-i="8" data-search="herkansing  jij gooit voor een gok, aanval of belegering. je mag opnieuw gooien. reactie">
+  <div class="cw">
+<div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Herkansing</span><span class="pip">⚡</span></div>
+    <div class="art"><span>🍀</span></div>
+    <div class="typeline">Reactie</div>
+    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Jij gooit voor een gok, Aanval of Belegering.</div><div class="effect">Je mag opnieuw gooien.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×2</span></button><button class="item" data-cat="reactie" data-i="9" data-search="saboteur  iemand anders gooit voor een gok, aanval of belegering. die persoon moet opnieuw gooien. reactie">
+  <div class="cw">
+<div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Saboteur</span><span class="pip">⚡</span></div>
+    <div class="art"><span>🧨</span></div>
+    <div class="typeline">Reactie</div>
+    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Iemand anders gooit voor een gok, Aanval of Belegering.</div><div class="effect">Die persoon moet opnieuw gooien.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×2</span></button><button class="item" data-cat="reactie" data-i="10" data-search="meelifter  iemand anders wint een alles-of-niets-gok. jij pakt ook 1 cadeau van dezelfde persoon. reactie">
+  <div class="cw">
+<div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Meelifter</span><span class="pip">⚡</span></div>
+    <div class="art"><span>🛷</span></div>
+    <div class="typeline">Reactie</div>
+    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Iemand anders wint een Alles-of-Niets-gok.</div><div class="effect">Jij pakt ook 1 cadeau van dezelfde persoon.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×2</span></button><button class="item" data-cat="reactie" data-i="11" data-search="echo  iemand trekt een actiekaart. jij voert die kaart ook uit, voor jezelf. reactie">
+  <div class="cw">
+<div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Echo</span><span class="pip">⚡</span></div>
+    <div class="art"><span>🔔</span></div>
+    <div class="typeline">Reactie</div>
+    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Iemand trekt een actiekaart.</div><div class="effect">Jij voert die kaart ook uit, voor jezelf.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×2</span></button><button class="item" data-cat="bordspel" data-i="12" data-search="monopolie catan  noem een soort cadeau, bijv.  rond ,  zacht  of  in rood papier . iedereen die zo&#x27;n cadeau heeft, geeft er 1 aan jou. actie">
+  <div class="cw">
+<div class="card cat-bordspel" style="--c:#8a5a2b;--l:#d9b48a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Monopolie</span><span class="pip">♜</span></div>
+    <div class="art"><span>🎩</span></div>
+    <div class="typeline">Actie — Catan</div>
+    <div class="textbox"><div class="fit"><div class="effect">Noem een soort cadeau, bijv. <i>rond</i>, <i>zacht</i> of <i>in rood papier</i>. Iedereen die zo'n cadeau heeft, geeft er 1 aan jou.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×3</span></button><button class="item" data-cat="bordspel" data-i="13" data-search="haven catan  geef 2 van jouw cadeaus aan iemand. kies daarna 1 cadeau van die persoon voor jezelf. actie">
+  <div class="cw">
+<div class="card cat-bordspel" style="--c:#8a5a2b;--l:#d9b48a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Haven</span><span class="pip">♜</span></div>
+    <div class="art"><span>⚓</span></div>
+    <div class="typeline">Actie — Catan</div>
+    <div class="textbox"><div class="fit"><div class="effect">Geef 2 van jouw cadeaus aan iemand. Kies daarna 1 cadeau van die persoon voor jezelf.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×3</span></button><button class="item" data-cat="bordspel" data-i="14" data-search="ga naar de gevangenis monopoly  sla 2 beurten over. zolang je vastzit, mag niemand cadeaus van je pakken. actie">
+  <div class="cw">
+<div class="card cat-bordspel" style="--c:#8a5a2b;--l:#d9b48a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Ga naar de Gevangenis</span><span class="pip">♜</span></div>
+    <div class="art"><span>🔒</span></div>
+    <div class="typeline">Actie — Monopoly</div>
+    <div class="textbox"><div class="fit"><div class="effect">Sla 2 beurten over. Zolang je vastzit, mag niemand cadeaus van je pakken.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×3</span></button><button class="item" data-cat="bordspel" data-i="15" data-search="je bent jarig monopoly  iedereen met meer cadeaus dan jij geeft je er 1. actie">
+  <div class="cw">
+<div class="card cat-bordspel" style="--c:#8a5a2b;--l:#d9b48a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Je Bent Jarig</span><span class="pip">♜</span></div>
+    <div class="art"><span>🎂</span></div>
+    <div class="typeline">Actie — Monopoly</div>
+    <div class="textbox"><div class="fit"><div class="effect">Iedereen met meer cadeaus dan jij geeft je er 1.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×3</span></button><button class="item" data-cat="bordspel" data-i="16" data-search="de put ganzenbord  je mag niets geven of ontvangen, totdat iemand anders een 1 gooit. actie">
+  <div class="cw">
+<div class="card cat-bordspel" style="--c:#8a5a2b;--l:#d9b48a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">De Put</span><span class="pip">♜</span></div>
+    <div class="art"><span>🕳️</span></div>
+    <div class="typeline">Actie — Ganzenbord</div>
+    <div class="textbox"><div class="fit"><div class="effect">Je mag niets geven of ontvangen, totdat iemand anders een 1 gooit.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×3</span></button><button class="item" data-cat="bordspel" data-i="17" data-search="de herberg ganzenbord  sla 1 beurt over. even warme chocomel drinken. actie">
+  <div class="cw">
+<div class="card cat-bordspel" style="--c:#8a5a2b;--l:#d9b48a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">De Herberg</span><span class="pip">♜</span></div>
+    <div class="art"><span>☕</span></div>
+    <div class="typeline">Actie — Ganzenbord</div>
+    <div class="textbox"><div class="fit"><div class="effect">Sla 1 beurt over. Even warme chocomel drinken.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×3</span></button><button class="item" data-cat="bordspel" data-i="18" data-search="aanval risk  kies een tegenstander. gooi allebei: de hoogste worp pakt 1 cadeau van de laagste. gelijk? de verdediger wint. actie">
+  <div class="cw">
+<div class="card cat-bordspel" style="--c:#8a5a2b;--l:#d9b48a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Aanval</span><span class="pip">♜</span></div>
+    <div class="art"><span>⚔️</span></div>
+    <div class="typeline">Actie — Risk</div>
+    <div class="textbox"><div class="fit"><div class="effect">Kies een tegenstander. Gooi allebei: de hoogste worp pakt 1 cadeau van de laagste. Gelijk? De verdediger wint.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×3</span></button><button class="item" data-cat="bordspel" data-i="19" data-search="belegering risk  kies een buur en gooi 3 keer. bij elke 1 of 6 pak je 1 cadeau van die buur. actie">
+  <div class="cw">
+<div class="card cat-bordspel" style="--c:#8a5a2b;--l:#d9b48a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Belegering</span><span class="pip">♜</span></div>
+    <div class="art"><span>🏰</span></div>
+    <div class="typeline">Actie — Risk</div>
+    <div class="textbox"><div class="fit"><div class="effect">Kies een buur en gooi 3 keer. Bij elke 1 of 6 pak je 1 cadeau van die buur.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×3</span></button><button class="item" data-cat="bordspel" data-i="20" data-search="bondgenoot risk  kies een bondgenoot. jullie pakken allebei 1 cadeau van iemand naar keuze. actie">
+  <div class="cw">
+<div class="card cat-bordspel" style="--c:#8a5a2b;--l:#d9b48a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Bondgenoot</span><span class="pip">♜</span></div>
+    <div class="art"><span>🤝</span></div>
+    <div class="typeline">Actie — Risk</div>
+    <div class="textbox"><div class="fit"><div class="effect">Kies een bondgenoot. Jullie pakken allebei 1 cadeau van iemand naar keuze.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×3</span></button><button class="item" data-cat="bordspel" data-i="21" data-search="beschuldiging cluedo  wijs een cadeau aan en raad wie het heeft meegenomen. goed geraden? dan is het van jou. actie">
+  <div class="cw">
+<div class="card cat-bordspel" style="--c:#8a5a2b;--l:#d9b48a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Beschuldiging</span><span class="pip">♜</span></div>
+    <div class="art"><span>🔍</span></div>
+    <div class="typeline">Actie — Cluedo</div>
+    <div class="textbox"><div class="fit"><div class="effect">Wijs een cadeau aan en raad wie het heeft meegenomen. Goed geraden? Dan is het van jou.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×3</span></button><button class="item" data-cat="bordspel" data-i="22" data-search="terug naar huis mens-erger-je-niet  het laatste cadeau dat jij kreeg, gaat terug naar de vorige eigenaar. actie">
+  <div class="cw">
+<div class="card cat-bordspel" style="--c:#8a5a2b;--l:#d9b48a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Terug naar Huis</span><span class="pip">♜</span></div>
+    <div class="art"><span>🏠</span></div>
+    <div class="typeline">Actie — Mens-erger-je-niet</div>
+    <div class="textbox"><div class="fit"><div class="effect">Het laatste cadeau dat jij kreeg, gaat terug naar de vorige eigenaar.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×3</span></button><button class="item" data-cat="gok" data-i="23" data-search="alles of niets links   waag een gok! gooi nog een keer.   1–3 geef 1 aan de persoon links van je.   4–6 pak 2 van de persoon links van je.  durf je niet? geef deze kaart aan iemand anders.  gok">
+  <div class="cw">
+<div class="card cat-gok" style="--c:#1f1f1f;--l:#d4af37">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Alles of Niets</span><span class="pip">🎲</span></div>
+    <div class="art"><span>🎲</span></div>
+    <div class="typeline">Gok — Links</div>
+    <div class="textbox"><div class="fit"><div class="effect"><b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan de persoon links van je.</div><div class='roll hi'><span>4–6</span>Pak 2 van de persoon links van je.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div></div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="gok" data-i="24" data-search="alles of niets rechts   waag een gok! gooi nog een keer.   1–3 geef 1 aan de persoon rechts van je.   4–6 pak 2 van de persoon rechts van je.  durf je niet? geef deze kaart aan iemand anders.  gok">
+  <div class="cw">
+<div class="card cat-gok" style="--c:#1f1f1f;--l:#d4af37">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Alles of Niets</span><span class="pip">🎲</span></div>
+    <div class="art"><span>🎲</span></div>
+    <div class="typeline">Gok — Rechts</div>
+    <div class="textbox"><div class="fit"><div class="effect"><b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan de persoon rechts van je.</div><div class='roll hi'><span>4–6</span>Pak 2 van de persoon rechts van je.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div></div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="gok" data-i="25" data-search="alles of niets overkant   waag een gok! gooi nog een keer.   1–3 geef 1 aan de persoon tegenover je.   4–6 pak 2 van de persoon tegenover je.  durf je niet? geef deze kaart aan iemand anders.  gok">
+  <div class="cw">
+<div class="card cat-gok" style="--c:#1f1f1f;--l:#d4af37">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Alles of Niets</span><span class="pip">🎲</span></div>
+    <div class="art"><span>🎲</span></div>
+    <div class="typeline">Gok — Overkant</div>
+    <div class="textbox"><div class="fit"><div class="effect"><b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan de persoon tegenover je.</div><div class='roll hi'><span>4–6</span>Pak 2 van de persoon tegenover je.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div></div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="gok" data-i="26" data-search="alles of niets vrije keus   waag een gok! gooi nog een keer.   1–3 geef 1 aan iemand naar keuze.   4–6 pak 2 van iemand naar keuze.  durf je niet? geef deze kaart aan iemand anders.  gok">
+  <div class="cw">
+<div class="card cat-gok" style="--c:#1f1f1f;--l:#d4af37">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Alles of Niets</span><span class="pip">🎲</span></div>
+    <div class="art"><span>🎲</span></div>
+    <div class="typeline">Gok — Vrije Keus</div>
+    <div class="textbox"><div class="fit"><div class="effect"><b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan iemand naar keuze.</div><div class='roll hi'><span>4–6</span>Pak 2 van iemand naar keuze.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div></div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="gok" data-i="27" data-search="alles of niets robin hood   waag een gok! gooi nog een keer.   1–3 geef 1 aan de persoon met de minste cadeaus.   4–6 pak 2 van de persoon met de meeste cadeaus.  durf je niet? geef deze kaart aan iemand anders.  gok">
+  <div class="cw">
+<div class="card cat-gok" style="--c:#1f1f1f;--l:#d4af37">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Alles of Niets</span><span class="pip">🎲</span></div>
+    <div class="art"><span>🎲</span></div>
+    <div class="typeline">Gok — Robin Hood</div>
+    <div class="textbox"><div class="fit"><div class="effect"><b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan de persoon met de minste cadeaus.</div><div class='roll hi'><span>4–6</span>Pak 2 van de persoon met de meeste cadeaus.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div></div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="gok" data-i="28" data-search="alles of niets jong &amp; oud   waag een gok! gooi nog een keer.   1–3 geef 1 aan de jongste speler.   4–6 pak 2 van de oudste speler.  durf je niet? geef deze kaart aan iemand anders.  gok">
+  <div class="cw">
+<div class="card cat-gok" style="--c:#1f1f1f;--l:#d4af37">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Alles of Niets</span><span class="pip">🎲</span></div>
+    <div class="art"><span>🎲</span></div>
+    <div class="typeline">Gok — Jong &amp; Oud</div>
+    <div class="textbox"><div class="fit"><div class="effect"><b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan de jongste speler.</div><div class='roll hi'><span>4–6</span>Pak 2 van de oudste speler.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div></div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="gok" data-i="29" data-search="alles of niets verre vriend   waag een gok! gooi nog een keer.   1–3 geef 1 aan wie het verst van je af zit.   4–6 pak 2 van wie het verst van je af zit.  durf je niet? geef deze kaart aan iemand anders.  gok">
+  <div class="cw">
+<div class="card cat-gok" style="--c:#1f1f1f;--l:#d4af37">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Alles of Niets</span><span class="pip">🎲</span></div>
+    <div class="art"><span>🎲</span></div>
+    <div class="typeline">Gok — Verre Vriend</div>
+    <div class="textbox"><div class="fit"><div class="effect"><b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan wie het verst van je af zit.</div><div class='roll hi'><span>4–6</span>Pak 2 van wie het verst van je af zit.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div></div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="gok" data-i="30" data-search="alles of niets buren   waag een gok! gooi nog een keer.   1–3 geef 1 aan een buur naar keuze.   4–6 pak 1 van  beide  buren.  durf je niet? geef deze kaart aan iemand anders.  gok">
+  <div class="cw">
+<div class="card cat-gok" style="--c:#1f1f1f;--l:#d4af37">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Alles of Niets</span><span class="pip">🎲</span></div>
+    <div class="art"><span>🎲</span></div>
+    <div class="typeline">Gok — Buren</div>
+    <div class="textbox"><div class="fit"><div class="effect"><b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan een buur naar keuze.</div><div class='roll hi'><span>4–6</span>Pak 1 van <b>beide</b> buren.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div></div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="gok" data-i="31" data-search="alles of niets duel   waag een gok! gooi nog een keer.   1–3 kies vóór het gooien een speler. geef die persoon 1.   4–6 pak 2 van die persoon.  durf je niet? geef deze kaart aan iemand anders.  gok">
+  <div class="cw">
+<div class="card cat-gok" style="--c:#1f1f1f;--l:#d4af37">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Alles of Niets</span><span class="pip">🎲</span></div>
+    <div class="art"><span>🎲</span></div>
+    <div class="typeline">Gok — Duel</div>
+    <div class="textbox"><div class="fit"><div class="effect"><b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Kies vóór het gooien een speler. Geef die persoon 1.</div><div class='roll hi'><span>4–6</span>Pak 2 van die persoon.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div></div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="gok" data-i="32" data-search="alles of niets rijkdom   waag een gok! gooi nog een keer.   1–3 geef 1 aan de persoon met de meeste cadeaus.   4–6 pak 2 van de persoon met de meeste cadeaus.  durf je niet? geef deze kaart aan iemand anders.  gok">
+  <div class="cw">
+<div class="card cat-gok" style="--c:#1f1f1f;--l:#d4af37">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Alles of Niets</span><span class="pip">🎲</span></div>
+    <div class="art"><span>🎲</span></div>
+    <div class="typeline">Gok — Rijkdom</div>
+    <div class="textbox"><div class="fit"><div class="effect"><b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan de persoon met de meeste cadeaus.</div><div class='roll hi'><span>4–6</span>Pak 2 van de persoon met de meeste cadeaus.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div></div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="gok" data-i="33" data-search="alles of niets groot of klein   waag een gok! gooi nog een keer.   1–3 geef je grootste cadeau aan iemand naar keuze.   4–6 pak de 2 kleinste cadeaus van iemand naar keuze.  durf je niet? geef deze kaart aan iemand anders.  gok">
+  <div class="cw">
+<div class="card cat-gok" style="--c:#1f1f1f;--l:#d4af37">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Alles of Niets</span><span class="pip">🎲</span></div>
+    <div class="art"><span>🎲</span></div>
+    <div class="typeline">Gok — Groot of Klein</div>
+    <div class="textbox"><div class="fit"><div class="effect"><b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef je grootste cadeau aan iemand naar keuze.</div><div class='roll hi'><span>4–6</span>Pak de 2 kleinste cadeaus van iemand naar keuze.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div></div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="gok" data-i="34" data-search="alles of niets zessengooier   waag een gok! gooi nog een keer.   1–3 geef 1 aan wie het laatst een 6 gooide.   4–6 pak 2 van wie het laatst een 6 gooide.  durf je niet? geef deze kaart aan iemand anders.  gok">
+  <div class="cw">
+<div class="card cat-gok" style="--c:#1f1f1f;--l:#d4af37">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Alles of Niets</span><span class="pip">🎲</span></div>
+    <div class="art"><span>🎲</span></div>
+    <div class="typeline">Gok — Zessengooier</div>
+    <div class="textbox"><div class="fit"><div class="effect"><b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan wie het laatst een 6 gooide.</div><div class='roll hi'><span>4–6</span>Pak 2 van wie het laatst een 6 gooide.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div></div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="iedereen" data-i="35" data-search="door naar links   iedereen geeft 1 cadeau door naar links. iedereen">
+  <div class="cw">
+<div class="card cat-iedereen" style="--c:#8c9ba5;--l:#e9eef1">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Door naar Links</span><span class="pip">✦</span></div>
+    <div class="art"><span>⬅️</span></div>
+    <div class="typeline">Iedereen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Iedereen geeft 1 cadeau door naar links.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="iedereen" data-i="36" data-search="door naar rechts   iedereen geeft 1 cadeau door naar rechts. iedereen">
+  <div class="cw">
+<div class="card cat-iedereen" style="--c:#8c9ba5;--l:#e9eef1">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Door naar Rechts</span><span class="pip">✦</span></div>
+    <div class="art"><span>➡️</span></div>
+    <div class="typeline">Iedereen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Iedereen geeft 1 cadeau door naar rechts.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="iedereen" data-i="37" data-search="alles schuift   iedereen schuift  alle  cadeaus 1 plek op naar rechts. iedereen">
+  <div class="cw">
+<div class="card cat-iedereen" style="--c:#8c9ba5;--l:#e9eef1">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Alles Schuift</span><span class="pip">✦</span></div>
+    <div class="art"><span>🔁</span></div>
+    <div class="typeline">Iedereen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Iedereen schuift <b>alle</b> cadeaus 1 plek op naar rechts.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="iedereen" data-i="38" data-search="andersom   de speelrichting draait om. iedereen">
+  <div class="cw">
+<div class="card cat-iedereen" style="--c:#8c9ba5;--l:#e9eef1">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Andersom</span><span class="pip">✦</span></div>
+    <div class="art"><span>🔃</span></div>
+    <div class="typeline">Iedereen</div>
+    <div class="textbox"><div class="fit"><div class="effect">De speelrichting draait om.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="iedereen" data-i="39" data-search="eerlijk delen   iedereen met meer dan 3 cadeaus geeft er 1 aan de persoon met de minste. iedereen">
+  <div class="cw">
+<div class="card cat-iedereen" style="--c:#8c9ba5;--l:#e9eef1">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Eerlijk Delen</span><span class="pip">✦</span></div>
+    <div class="art"><span>⚖️</span></div>
+    <div class="typeline">Iedereen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Iedereen met meer dan 3 cadeaus geeft er 1 aan de persoon met de minste.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="iedereen" data-i="40" data-search="stoelendans   iedereen schuift 2 plekken op. de cadeaus blijven liggen! iedereen">
+  <div class="cw">
+<div class="card cat-iedereen" style="--c:#8c9ba5;--l:#e9eef1">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Stoelendans</span><span class="pip">✦</span></div>
+    <div class="art"><span>🪑</span></div>
+    <div class="typeline">Iedereen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Iedereen schuift 2 plekken op. De cadeaus blijven liggen!</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="ontvangen" data-i="41" data-search="van links   pak een cadeau van de persoon links van je. ontvangen">
+  <div class="cw">
+<div class="card cat-ontvangen" style="--c:#1f6b34;--l:#8fcf9c">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Van Links</span><span class="pip">▼</span></div>
+    <div class="art"><span>🎁</span></div>
+    <div class="typeline">Ontvangen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Pak een cadeau van de persoon links van je.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="ontvangen" data-i="42" data-search="van rechts   pak een cadeau van de persoon rechts van je. ontvangen">
+  <div class="cw">
+<div class="card cat-ontvangen" style="--c:#1f6b34;--l:#8fcf9c">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Van Rechts</span><span class="pip">▼</span></div>
+    <div class="art"><span>🧦</span></div>
+    <div class="typeline">Ontvangen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Pak een cadeau van de persoon rechts van je.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="ontvangen" data-i="43" data-search="van de overkant   pak een cadeau van de persoon tegenover je. ontvangen">
+  <div class="cw">
+<div class="card cat-ontvangen" style="--c:#1f6b34;--l:#8fcf9c">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Van de Overkant</span><span class="pip">▼</span></div>
+    <div class="art"><span>🧸</span></div>
+    <div class="typeline">Ontvangen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Pak een cadeau van de persoon tegenover je.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="ontvangen" data-i="44" data-search="vrije keus   pak een cadeau van iemand naar keuze. ontvangen">
+  <div class="cw">
+<div class="card cat-ontvangen" style="--c:#1f6b34;--l:#8fcf9c">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Vrije Keus</span><span class="pip">▼</span></div>
+    <div class="art"><span>🎀</span></div>
+    <div class="typeline">Ontvangen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Pak een cadeau van iemand naar keuze.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="ontvangen" data-i="45" data-search="grote stapel   pak een cadeau van de persoon met de meeste cadeaus. ontvangen">
+  <div class="cw">
+<div class="card cat-ontvangen" style="--c:#1f6b34;--l:#8fcf9c">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Grote Stapel</span><span class="pip">▼</span></div>
+    <div class="art"><span>⛄</span></div>
+    <div class="typeline">Ontvangen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Pak een cadeau van de persoon met de meeste cadeaus.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="ontvangen" data-i="46" data-search="jong geleerd   pak een cadeau van de jongste speler. ontvangen">
+  <div class="cw">
+<div class="card cat-ontvangen" style="--c:#1f6b34;--l:#8fcf9c">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Jong Geleerd</span><span class="pip">▼</span></div>
+    <div class="art"><span>🍪</span></div>
+    <div class="typeline">Ontvangen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Pak een cadeau van de jongste speler.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="ontvangen" data-i="47" data-search="na de taart   pak een cadeau van de persoon die het laatst jarig was. ontvangen">
+  <div class="cw">
+<div class="card cat-ontvangen" style="--c:#1f6b34;--l:#8fcf9c">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Na de Taart</span><span class="pip">▼</span></div>
+    <div class="art"><span>🧁</span></div>
+    <div class="typeline">Ontvangen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Pak een cadeau van de persoon die het laatst jarig was.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="ontvangen" data-i="48" data-search="snelle hand   pak een cadeau van de persoon die als eerste de dobbelsteen aanraakt. ontvangen">
+  <div class="cw">
+<div class="card cat-ontvangen" style="--c:#1f6b34;--l:#8fcf9c">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Snelle Hand</span><span class="pip">▼</span></div>
+    <div class="art"><span>✋</span></div>
+    <div class="typeline">Ontvangen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Pak een cadeau van de persoon die als eerste de dobbelsteen aanraakt.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="ontvangen" data-i="49" data-search="twee verder   pak een cadeau van de persoon die 2 plekken links van je zit. ontvangen">
+  <div class="cw">
+<div class="card cat-ontvangen" style="--c:#1f6b34;--l:#8fcf9c">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Twee Verder</span><span class="pip">▼</span></div>
+    <div class="art"><span>🦌</span></div>
+    <div class="typeline">Ontvangen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Pak een cadeau van de persoon die 2 plekken links van je zit.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="geven" data-i="50" data-search="naar links   geef een cadeau aan de persoon links van je. geven">
+  <div class="cw">
+<div class="card cat-geven" style="--c:#a3161a;--l:#ef9a9a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Naar Links</span><span class="pip">▲</span></div>
+    <div class="art"><span>🎄</span></div>
+    <div class="typeline">Geven</div>
+    <div class="textbox"><div class="fit"><div class="effect">Geef een cadeau aan de persoon links van je.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="geven" data-i="51" data-search="naar rechts   geef een cadeau aan de persoon rechts van je. geven">
+  <div class="cw">
+<div class="card cat-geven" style="--c:#a3161a;--l:#ef9a9a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Naar Rechts</span><span class="pip">▲</span></div>
+    <div class="art"><span>🕯️</span></div>
+    <div class="typeline">Geven</div>
+    <div class="textbox"><div class="fit"><div class="effect">Geef een cadeau aan de persoon rechts van je.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="geven" data-i="52" data-search="naar de overkant   geef een cadeau aan de persoon tegenover je. geven">
+  <div class="cw">
+<div class="card cat-geven" style="--c:#a3161a;--l:#ef9a9a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Naar de Overkant</span><span class="pip">▲</span></div>
+    <div class="art"><span>❄️</span></div>
+    <div class="typeline">Geven</div>
+    <div class="textbox"><div class="fit"><div class="effect">Geef een cadeau aan de persoon tegenover je.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="geven" data-i="53" data-search="vrije keus   geef een cadeau aan iemand naar keuze. geven">
+  <div class="cw">
+<div class="card cat-geven" style="--c:#a3161a;--l:#ef9a9a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Vrije Keus</span><span class="pip">▲</span></div>
+    <div class="art"><span>💝</span></div>
+    <div class="typeline">Geven</div>
+    <div class="textbox"><div class="fit"><div class="effect">Geef een cadeau aan iemand naar keuze.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="geven" data-i="54" data-search="kerstgedachte   geef een cadeau aan de persoon met de minste cadeaus. geven">
+  <div class="cw">
+<div class="card cat-geven" style="--c:#a3161a;--l:#ef9a9a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Kerstgedachte</span><span class="pip">▲</span></div>
+    <div class="art"><span>🤗</span></div>
+    <div class="typeline">Geven</div>
+    <div class="textbox"><div class="fit"><div class="effect">Geef een cadeau aan de persoon met de minste cadeaus.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="geven" data-i="55" data-search="bijna jarig   geef een cadeau aan de persoon die als eerstvolgende jarig is. geven">
+  <div class="cw">
+<div class="card cat-geven" style="--c:#a3161a;--l:#ef9a9a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Bijna Jarig</span><span class="pip">▲</span></div>
+    <div class="art"><span>🎈</span></div>
+    <div class="typeline">Geven</div>
+    <div class="textbox"><div class="fit"><div class="effect">Geef een cadeau aan de persoon die als eerstvolgende jarig is.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="geven" data-i="56" data-search="kleurmatch   geef een cadeau aan iemand met dezelfde kleur kleding als jij. geven">
+  <div class="cw">
+<div class="card cat-geven" style="--c:#a3161a;--l:#ef9a9a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Kleurmatch</span><span class="pip">▲</span></div>
+    <div class="art"><span>🎨</span></div>
+    <div class="typeline">Geven</div>
+    <div class="textbox"><div class="fit"><div class="effect">Geef een cadeau aan iemand met dezelfde kleur kleding als jij.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="geven" data-i="57" data-search="groot gebaar   geef je  grootste  cadeau aan iemand naar keuze. geven">
+  <div class="cw">
+<div class="card cat-geven" style="--c:#a3161a;--l:#ef9a9a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Groot Gebaar</span><span class="pip">▲</span></div>
+    <div class="art"><span>🌟</span></div>
+    <div class="typeline">Geven</div>
+    <div class="textbox"><div class="fit"><div class="effect">Geef je <b>grootste</b> cadeau aan iemand naar keuze.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="geven" data-i="58" data-search="nog niks gehad   geef een cadeau aan iemand die nog geen kaartje heeft gehad. geven">
+  <div class="cw">
+<div class="card cat-geven" style="--c:#a3161a;--l:#ef9a9a">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Nog Niks Gehad</span><span class="pip">▲</span></div>
+    <div class="art"><span>🧑‍🎄</span></div>
+    <div class="typeline">Geven</div>
+    <div class="textbox"><div class="fit"><div class="effect">Geef een cadeau aan iemand die nog geen kaartje heeft gehad.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="ruilen" data-i="59" data-search="ruil overkant   ruil een cadeau met de persoon tegenover je. ruilen">
+  <div class="cw">
+<div class="card cat-ruilen" style="--c:#1c4f96;--l:#90b4e8">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Ruil Overkant</span><span class="pip">⇄</span></div>
+    <div class="art"><span>🔀</span></div>
+    <div class="typeline">Ruilen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Ruil een cadeau met de persoon tegenover je.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="ruilen" data-i="60" data-search="ruil vrij   ruil een cadeau met iemand naar keuze. ruilen">
+  <div class="cw">
+<div class="card cat-ruilen" style="--c:#1c4f96;--l:#90b4e8">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Ruil Vrij</span><span class="pip">⇄</span></div>
+    <div class="art"><span>🤲</span></div>
+    <div class="typeline">Ruilen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Ruil een cadeau met iemand naar keuze.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="ruilen" data-i="61" data-search="grote ruil   ruil  al  je cadeaus met de persoon links van je. ruilen">
+  <div class="cw">
+<div class="card cat-ruilen" style="--c:#1c4f96;--l:#90b4e8">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Grote Ruil</span><span class="pip">⇄</span></div>
+    <div class="art"><span>📦</span></div>
+    <div class="typeline">Ruilen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Ruil <b>al</b> je cadeaus met de persoon links van je.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="ruilen" data-i="62" data-search="groot voor klein   ruil je grootste cadeau tegen het kleinste cadeau van iemand naar keuze. ruilen">
+  <div class="cw">
+<div class="card cat-ruilen" style="--c:#1c4f96;--l:#90b4e8">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Groot voor Klein</span><span class="pip">⇄</span></div>
+    <div class="art"><span>🔃</span></div>
+    <div class="typeline">Ruilen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Ruil je grootste cadeau tegen het kleinste cadeau van iemand naar keuze.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button><button class="item" data-cat="ruilen" data-i="63" data-search="blinde ruil   doe je ogen dicht. de persoon rechts van je kiest welk cadeau van jou weggaat en wat je terugkrijgt. ruilen">
+  <div class="cw">
+<div class="card cat-ruilen" style="--c:#1c4f96;--l:#90b4e8">
+  <div class="frame">
+    <div class="titlebar"><span class="name">Blinde Ruil</span><span class="pip">⇄</span></div>
+    <div class="art"><span>🙈</span></div>
+    <div class="typeline">Ruilen</div>
+    <div class="textbox"><div class="fit"><div class="effect">Doe je ogen dicht. De persoon rechts van je kiest welk cadeau van jou weggaat en wat je terugkrijgt.</div></div></div>
+    <div class="footer">Kerst Dobbelspel</div>
+  </div>
+</div></div>
+  <span class="cnt">×1</span></button></main>
+<p class="empty">Geen kaarten gevonden.</p>
+<div class="modal" role="dialog" aria-modal="true">
+  <div class="nav close"><button aria-label="Sluiten">✕</button></div>
+  <div class="big"></div>
+  <div class="info"></div>
+  <div class="nav"><button class="prev" aria-label="Vorige">←</button><button class="next" aria-label="Volgende">→</button></div>
+</div>
+<script>
+function fitAll(){
+  document.querySelectorAll('.textbox').forEach(box=>{
+    const f=box.querySelector('.fit'); let s=10.5; f.style.fontSize=s+'pt';
+    while(f.scrollHeight>box.clientHeight-4 && s>5.5){ s-=0.25; f.style.fontSize=s+'pt'; }
+  });
+  document.querySelectorAll('.name').forEach(n=>{
+    let s=9; n.style.fontSize=s+'pt';
+    while(n.scrollWidth>n.clientWidth && s>5.5){ s-=0.25; n.style.fontSize=s+'pt'; }
+  });
+  document.body.dataset.ready='1';
+}
+document.fonts.ready.then(fitAll);
+
+const items=[...document.querySelectorAll('.item')];
+const grid=document.querySelector('.grid');
+function sizeCards(){
+  const w=grid.clientWidth, gap=12;
+  const cols=Math.max(2, Math.floor((w+gap)/(Math.min(260, Math.max(150, w/2-gap))+gap)));
+  const cw=Math.min(260,(w-gap*(cols-1))/cols);
+  document.documentElement.style.setProperty('--z',(cw/238.1).toFixed(3));
+}
+sizeCards(); addEventListener('resize',()=>{sizeCards();});
+let filt='alle', q='';
+function apply(){
+  let shown=0;
+  items.forEach(it=>{const ok=(filt==='alle'||it.dataset.cat===filt)&&(!q||it.dataset.search.includes(q)); it.hidden=!ok; if(ok)shown++;});
+  document.querySelector('.empty').style.display=shown?'none':'block';
+}
+document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); ch.classList.add('on'); filt=ch.dataset.f; apply();});
+document.querySelector('.search').oninput=e=>{q=e.target.value.trim().toLowerCase(); apply();};
+const modal=document.querySelector('.modal'), big=modal.querySelector('.big'), info=modal.querySelector('.info');
+let cur=-1;
+function visible(){return items.filter(i=>!i.hidden);}
+function show(it){
+  cur=visible().indexOf(it);
+  big.innerHTML=it.querySelector('.cw').innerHTML;
+  const c=big.querySelector('.card');
+  const z=Math.min((innerWidth-32)/238.1,(innerHeight-170)/332.6,2.2);
+  c.style.zoom=z.toFixed(3);
+  info.innerHTML='<span class="n">'+it.querySelector('.cnt').textContent+'</span> in het spel';
+  modal.classList.add('open'); document.body.style.overflow='hidden';
+  requestAnimationFrame(fitAll);
+}
+function step(d){const v=visible(); if(!v.length)return; show(v[(cur+d+v.length)%v.length]);}
+function hide(){modal.classList.remove('open'); document.body.style.overflow='';}
+items.forEach(it=>it.onclick=()=>show(it));
+modal.querySelector('.prev').onclick=e=>{e.stopPropagation();step(-1);};
+modal.querySelector('.next').onclick=e=>{e.stopPropagation();step(1);};
+modal.querySelector('.close').onclick=hide;
+modal.onclick=e=>{if(e.target===modal)hide();};
+addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return; if(e.key==='Escape')hide(); if(e.key==='ArrowLeft')step(-1); if(e.key==='ArrowRight')step(1);});
+let sx=null; modal.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+modal.addEventListener('touchend',e=>{if(sx===null)return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50)step(dx<0?1:-1); sx=null;});
+</script>
+</body></html>
