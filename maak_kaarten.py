@@ -174,30 +174,30 @@ IDX_CSS = CSS.replace("html, body { margin: 0; background: #fff; }", "") + r"""
 :root { --bg:#0f1316; --panel:#1a2026; --line:#2c353d; --txt:#e9ecef; --mut:#9aa6b0; --acc:#d4af37; --z:1; }
 html, body { margin:0; background:var(--bg); color:var(--txt); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
 body { padding: 0 16px 48px; max-width: 1100px; margin: 0 auto; }
-header { padding: 22px 0 8px; }
+header { padding: 28px 0 12px; }
 h1 { font-family:'Cinzel', Georgia, serif; font-size: 26px; margin: 0; color: var(--acc); }
 .sub { color: var(--mut); margin: 4px 0 0; font-size: 14px; }
 .links { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
 .links a { color: var(--txt); text-decoration:none; background:var(--panel); border:1px solid var(--line); padding:8px 12px; border-radius:10px; font-size:14px; }
-.rules, .sum { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin-top:14px; font-size:15px; line-height:1.45; }
+.rules, .sum { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-top:16px; font-size:15px; line-height:1.45; }
 .rules summary, .sum summary { cursor:pointer; font-weight:600; }
 .rules ol { padding-left: 20px; }
 .sum table { width:100%; border-collapse:collapse; margin-top:8px; }
 .sum td { padding:5px 0; border-bottom:1px solid var(--line); } .sum td:last-child { text-align:right; font-variant-numeric: tabular-nums; }
 .sum tr:last-child td { border:0; font-weight:700; }
 .sum i, .chip i { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--c); margin-right:8px; border:1px solid #fff4; }
-.controls { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 12px 0 10px; margin-top: 6px; }
+.controls { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 14px 0 14px; margin-top: 12px; margin-bottom: 14px; }
 .search { width:100%; box-sizing:border-box; font-size:16px; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--panel); color:var(--txt); }
 .chips { display:flex; gap:6px; overflow-x:auto; padding-top:10px; scrollbar-width:none; }
 .chips::-webkit-scrollbar { display:none; }
 .chip { flex:none; font:inherit; font-size:14px; color:var(--txt); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:6px 12px; cursor:pointer; }
 .chip b { color: var(--mut); font-weight:600; margin-left:4px; }
 .chip.on { border-color: var(--acc); background:#2a2614; }
-.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px 12px; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 32px 22px; padding-top: 8px; }
 .item { all: unset; cursor:pointer; position:relative; display:flex; justify-content:center; }
 .item .cw { width: calc(63mm * var(--z)); height: calc(88mm * var(--z)); }
 .item .card { zoom: var(--z); outline: none; box-shadow: 0 4px 14px #0008; }
-.cnt { position:absolute; top:-6px; right:-4px; background:var(--acc); color:#1a1400; font-weight:800; font-size:13px; border-radius:999px; padding:2px 8px; box-shadow:0 2px 6px #0009; }
+.cnt { position:absolute; top:-10px; right:-6px; background:var(--acc); color:#1a1400; font-weight:800; font-size:13px; border-radius:999px; padding:2px 8px; box-shadow:0 2px 6px #0009; }
 .item[hidden] { display: none; }
 .item:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; border-radius: 12px; }
 .empty { color: var(--mut); text-align:center; padding: 30px 0; display:none; }
@@ -215,7 +215,7 @@ IDX_JS = JS + r"""
 const items=[...document.querySelectorAll('.item')];
 const grid=document.querySelector('.grid');
 function sizeCards(){
-  const w=grid.clientWidth, gap=12;
+  const w=grid.clientWidth, gap=22;
   const cols=Math.max(2, Math.floor((w+gap)/(Math.min(260, Math.max(150, w/2-gap))+gap)));
   const cw=Math.min(260,(w-gap*(cols-1))/cols);
   document.documentElement.style.setProperty('--z',(cw/238.1).toFixed(3));
