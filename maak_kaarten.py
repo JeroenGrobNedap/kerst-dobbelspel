@@ -1,156 +1,21 @@
 #!/usr/bin/env python3
-"""Genereert kaarten.html: 106 printbare kerst-dobbelspelkaarten (MTG-formaat, 2x4 per A4 liggend)."""
+"""Leest kaarten.json en genereert kaarten.html (printbare kerst-dobbelspelkaarten, MTG-formaat, 2x4 per A4 liggend) en index.html (mobiel overzicht)."""
 import html
 from pathlib import Path
 
-CATS = {
-    "reactie":   {"label": "Reactie",        "color": "#6a2c91", "light": "#b98fd6", "icon": "⚡"},
-    "bordspel":  {"label": "Actie",          "color": "#8a5a2b", "light": "#d9b48a", "icon": "♜"},
-    "gok":       {"label": "Gok",            "color": "#1f1f1f", "light": "#d4af37", "icon": "🎲"},
-    "iedereen":  {"label": "Iedereen",       "color": "#8c9ba5", "light": "#e9eef1", "icon": "✦"},
-    "ontvangen": {"label": "Ontvangen",      "color": "#1f6b34", "light": "#8fcf9c", "icon": "▼"},
-    "geven":     {"label": "Geven",          "color": "#a3161a", "light": "#ef9a9a", "icon": "▲"},
-    "ruilen":    {"label": "Ruilen",         "color": "#1c4f96", "light": "#90b4e8", "icon": "⇄"},
-}
+import json
+
+DATA = json.loads((Path(__file__).with_name("kaarten.json")).read_text(encoding="utf-8"))
+CATS = {k: {"label": v["naam"], "color": v["kleur"], "light": v["lichte_kleur"], "icon": v["icoon"]}
+        for k, v in DATA["categorieen"].items()}
 
 cards = []
-
-
-def add(cat, title, art, text, sub="", trigger=None, n=1):
-    for _ in range(n):
-        cards.append(dict(cat=cat, title=title, art=art, text=text, sub=sub, trigger=trigger))
-
-
-# ---------- Reacties (32) ----------
-add("reactie", "+2", "<b class='bigtxt'>+2</b>", sub="Uno", n=5,
-    trigger="Jij pakt een cadeau van iemand, óf iemand pakt een cadeau van jou.",
-    text="<b>Jij pakt:</b> pak er nog 2 extra van die persoon.<br>"
-         "<b>Iemand pakt van jou:</b> dat gaat niet door, en die persoon geeft jóu 1 cadeau.<br>"
-         "<b>Stapelen:</b> reageert iemand met een +2, dan draait het om en wordt het +4, dan +6, enz.")
-add("reactie", "De Rover", "🦝", sub="Catan", n=3,
-    trigger="Iemand komt op 5 of meer cadeaus.",
-    text="Die persoon geeft de helft van de cadeaus (naar beneden afgerond) aan iemand die jij kiest.")
-add("reactie", "Grootste Riddermacht", "🛡️", sub="Catan", n=3,
-    trigger="Er wordt een Rover of een Iedereen-kaart gespeeld.",
-    text="Die kaart geldt niet voor jou.")
-add("reactie", "Keer Om", "🔄", sub="Uno", n=3,
-    trigger="Iemand pakt een cadeau van jou.",
-    text="In plaats daarvan pak jij een cadeau van die persoon.")
-add("reactie", "Kom-vrij-kaart", "🗝️", sub="Monopoly", n=3,
-    trigger="Je moet naar de Gevangenis, de Put of de Herberg, of je moet een cadeau weggeven.",
-    text="Dat gebeurt niet.")
-add("reactie", "Hinderlaag", "🏹", sub="Risk", n=3,
-    trigger="Iemand doet een Aanval of Belegering op jou.",
-    text="Jij gooit 2 keer. De hoogste worp telt.")
-add("reactie", "Nee!", "🚫", n=2,
-    trigger="Iemand trekt een actiekaart of speelt een reactie.",
-    text="Die kaart heeft geen effect.")
-add("reactie", "Omleiden", "↪️", n=2,
-    trigger="Iemand pakt een cadeau van jou.",
-    text="Die persoon pakt het in plaats daarvan van iemand die jij aanwijst.")
-add("reactie", "Herkansing", "🍀", n=2,
-    trigger="Jij gooit voor een gok, Aanval of Belegering.",
-    text="Je mag opnieuw gooien.")
-add("reactie", "Saboteur", "🧨", n=2,
-    trigger="Iemand anders gooit voor een gok, Aanval of Belegering.",
-    text="Die persoon moet opnieuw gooien.")
-add("reactie", "Meelifter", "🛷", n=2,
-    trigger="Iemand anders wint een Alles-of-Niets-gok.",
-    text="Jij pakt ook 1 cadeau van dezelfde persoon.")
-add("reactie", "Echo", "🔔", n=2,
-    trigger="Iemand trekt een actiekaart.",
-    text="Jij voert die kaart ook uit, voor jezelf.")
-
-# ---------- Bordspelacties (33) ----------
-B = [
-    ("Monopolie", "🎩", "Catan", "Noem een soort cadeau, bijv. <i>rond</i>, <i>zacht</i> of <i>in rood papier</i>. Iedereen die zo'n cadeau heeft, geeft er 1 aan jou."),
-    ("Haven", "⚓", "Catan", "Geef 2 van jouw cadeaus aan iemand. Kies daarna 1 cadeau van die persoon voor jezelf."),
-    ("Ga naar de Gevangenis", "🔒", "Monopoly", "Sla 2 beurten over. Zolang je vastzit, mag niemand cadeaus van je pakken."),
-    ("Je Bent Jarig", "🎂", "Monopoly", "Iedereen met meer cadeaus dan jij geeft je er 1."),
-    ("De Put", "🕳️", "Ganzenbord", "Je mag niets geven of ontvangen, totdat iemand anders een 1 gooit."),
-    ("De Herberg", "☕", "Ganzenbord", "Sla 1 beurt over. Even warme chocomel drinken."),
-    ("Aanval", "⚔️", "Risk", "Kies een tegenstander. Gooi allebei: de hoogste worp pakt 1 cadeau van de laagste. Gelijk? De verdediger wint."),
-    ("Belegering", "🏰", "Risk", "Kies een buur en gooi 3 keer. Bij elke 1 of 6 pak je 1 cadeau van die buur."),
-    ("Bondgenoot", "🤝", "Risk", "Kies een bondgenoot. Jullie pakken allebei 1 cadeau van iemand naar keuze."),
-    ("Beschuldiging", "🔍", "Cluedo", "Wijs een cadeau aan en raad wie het heeft meegenomen. Goed geraden? Dan is het van jou."),
-    ("Terug naar Huis", "🏠", "Mens-erger-je-niet", "Het laatste cadeau dat jij kreeg, gaat terug naar de vorige eigenaar."),
-]
-for t, a, s, x in B:
-    add("bordspel", t, a, x, sub=s, n=3)
-
-# ---------- Alles of Niets (12) ----------
-G = [
-    ("Links", "Geef 1 aan de persoon links van je.", "Pak 2 van de persoon links van je."),
-    ("Rechts", "Geef 1 aan de persoon rechts van je.", "Pak 2 van de persoon rechts van je."),
-    ("Overkant", "Geef 1 aan de persoon tegenover je.", "Pak 2 van de persoon tegenover je."),
-    ("Vrije Keus", "Geef 1 aan iemand naar keuze.", "Pak 2 van iemand naar keuze."),
-    ("Robin Hood", "Geef 1 aan de persoon met de minste cadeaus.", "Pak 2 van de persoon met de meeste cadeaus."),
-    ("Jong & Oud", "Geef 1 aan de jongste speler.", "Pak 2 van de oudste speler."),
-    ("Verre Vriend", "Geef 1 aan wie het verst van je af zit.", "Pak 2 van wie het verst van je af zit."),
-    ("Buren", "Geef 1 aan een buur naar keuze.", "Pak 1 van <b>beide</b> buren."),
-    ("Duel", "Kies vóór het gooien een speler. Geef die persoon 1.", "Pak 2 van die persoon."),
-    ("Rijkdom", "Geef 1 aan de persoon met de meeste cadeaus.", "Pak 2 van de persoon met de meeste cadeaus."),
-    ("Groot of Klein", "Geef je grootste cadeau aan iemand naar keuze.", "Pak de 2 kleinste cadeaus van iemand naar keuze."),
-    ("Zessengooier", "Geef 1 aan wie het laatst een 6 gooide.", "Pak 2 van wie het laatst een 6 gooide."),
-]
-for t, lo, hi in G:
-    add("gok", "Alles of Niets", "🎲", sub=t, text=(
-        "<b>Waag een gok! Gooi nog een keer.</b>"
-        f"<div class='roll lo'><span>1–3</span>{lo}</div>"
-        f"<div class='roll hi'><span>4–6</span>{hi}</div>"
-        "<div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div>"))
-
-# ---------- Iedereen (6) ----------
-for t, a, x in [
-    ("Door naar Links", "⬅️", "Iedereen geeft 1 cadeau door naar links."),
-    ("Door naar Rechts", "➡️", "Iedereen geeft 1 cadeau door naar rechts."),
-    ("Alles Schuift", "🔁", "Iedereen schuift <b>alle</b> cadeaus 1 plek op naar rechts."),
-    ("Andersom", "🔃", "De speelrichting draait om."),
-    ("Eerlijk Delen", "⚖️", "Iedereen met meer dan 3 cadeaus geeft er 1 aan de persoon met de minste."),
-    ("Stoelendans", "🪑", "Iedereen schuift 2 plekken op. De cadeaus blijven liggen!"),
-]:
-    add("iedereen", t, a, x)
-
-# ---------- Ontvangen (9) ----------
-for t, a, x in [
-    ("Van Links", "🎁", "de persoon links van je"),
-    ("Van Rechts", "🧦", "de persoon rechts van je"),
-    ("Van de Overkant", "🧸", "de persoon tegenover je"),
-    ("Vrije Keus", "🎀", "iemand naar keuze"),
-    ("Grote Stapel", "⛄", "de persoon met de meeste cadeaus"),
-    ("Jong Geleerd", "🍪", "de jongste speler"),
-    ("Na de Taart", "🧁", "de persoon die het laatst jarig was"),
-    ("Snelle Hand", "✋", "de persoon die als eerste de dobbelsteen aanraakt"),
-    ("Twee Verder", "🦌", "de persoon die 2 plekken links van je zit"),
-]:
-    add("ontvangen", t, a, f"Pak een cadeau van {x}.")
-
-# ---------- Geven (9) ----------
-for t, a, x in [
-    ("Naar Links", "🎄", "Geef een cadeau aan de persoon links van je."),
-    ("Naar Rechts", "🕯️", "Geef een cadeau aan de persoon rechts van je."),
-    ("Naar de Overkant", "❄️", "Geef een cadeau aan de persoon tegenover je."),
-    ("Vrije Keus", "💝", "Geef een cadeau aan iemand naar keuze."),
-    ("Kerstgedachte", "🤗", "Geef een cadeau aan de persoon met de minste cadeaus."),
-    ("Bijna Jarig", "🎈", "Geef een cadeau aan de persoon die als eerstvolgende jarig is."),
-    ("Kleurmatch", "🎨", "Geef een cadeau aan iemand met dezelfde kleur kleding als jij."),
-    ("Groot Gebaar", "🌟", "Geef je <b>grootste</b> cadeau aan iemand naar keuze."),
-    ("Nog Niks Gehad", "🧑‍🎄", "Geef een cadeau aan iemand die nog geen kaartje heeft gehad."),
-]:
-    add("geven", t, a, x)
-
-# ---------- Ruilen (5) ----------
-for t, a, x in [
-    ("Ruil Overkant", "🔀", "Ruil een cadeau met de persoon tegenover je."),
-    ("Ruil Vrij", "🤲", "Ruil een cadeau met iemand naar keuze."),
-    ("Grote Ruil", "📦", "Ruil <b>al</b> je cadeaus met de persoon links van je."),
-    ("Groot voor Klein", "🔃", "Ruil je grootste cadeau tegen het kleinste cadeau van iemand naar keuze."),
-    ("Blinde Ruil", "🙈", "Doe je ogen dicht. De persoon rechts van je kiest welk cadeau van jou weggaat en wat je terugkrijgt."),
-]:
-    add("ruilen", t, a, x)
+for k in DATA["kaarten"]:
+    for _ in range(k["aantal"]):
+        cards.append(dict(cat=k["categorie"], title=k["titel"], art=k["plaatje"], text=k["tekst"],
+                          sub=k.get("subtype") or "", trigger=k.get("trigger")))
 
 TOTAL = len(cards)
-assert TOTAL == 106, TOTAL
 
 # ---------- Spelregelkaarten (vullen lege plekken op laatste vel) ----------
 rules = [

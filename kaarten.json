@@ -1,0 +1,633 @@
+{
+  "categorieen": {
+    "reactie": {
+      "naam": "Reactie",
+      "kleur": "#6a2c91",
+      "lichte_kleur": "#b98fd6",
+      "icoon": "⚡"
+    },
+    "bordspel": {
+      "naam": "Actie",
+      "kleur": "#8a5a2b",
+      "lichte_kleur": "#d9b48a",
+      "icoon": "♜"
+    },
+    "gok": {
+      "naam": "Gok",
+      "kleur": "#1f1f1f",
+      "lichte_kleur": "#d4af37",
+      "icoon": "🎲"
+    },
+    "iedereen": {
+      "naam": "Iedereen",
+      "kleur": "#8c9ba5",
+      "lichte_kleur": "#e9eef1",
+      "icoon": "✦"
+    },
+    "ontvangen": {
+      "naam": "Ontvangen",
+      "kleur": "#1f6b34",
+      "lichte_kleur": "#8fcf9c",
+      "icoon": "▼"
+    },
+    "geven": {
+      "naam": "Geven",
+      "kleur": "#a3161a",
+      "lichte_kleur": "#ef9a9a",
+      "icoon": "▲"
+    },
+    "ruilen": {
+      "naam": "Ruilen",
+      "kleur": "#1c4f96",
+      "lichte_kleur": "#90b4e8",
+      "icoon": "⇄"
+    }
+  },
+  "kaarten": [
+    {
+      "aantal": 5,
+      "categorie": "reactie",
+      "titel": "+2",
+      "plaatje": "<b class='bigtxt'>+2</b>",
+      "subtype": "Uno",
+      "trigger": "Jij pakt een cadeau van iemand, óf iemand pakt een cadeau van jou.",
+      "tekst": "<b>Jij pakt:</b> pak er nog 2 extra van die persoon.<br><b>Iemand pakt van jou:</b> dat gaat niet door, en die persoon geeft jóu 1 cadeau.<br><b>Stapelen:</b> reageert iemand met een +2, dan draait het om en wordt het +4, dan +6, enz."
+    },
+    {
+      "aantal": 3,
+      "categorie": "reactie",
+      "titel": "De Rover",
+      "plaatje": "🦝",
+      "subtype": "Catan",
+      "trigger": "Iemand komt op 5 of meer cadeaus.",
+      "tekst": "Die persoon geeft de helft van de cadeaus (naar beneden afgerond) aan iemand die jij kiest."
+    },
+    {
+      "aantal": 3,
+      "categorie": "reactie",
+      "titel": "Grootste Riddermacht",
+      "plaatje": "🛡️",
+      "subtype": "Catan",
+      "trigger": "Er wordt een Rover of een Iedereen-kaart gespeeld.",
+      "tekst": "Die kaart geldt niet voor jou."
+    },
+    {
+      "aantal": 3,
+      "categorie": "reactie",
+      "titel": "Keer Om",
+      "plaatje": "🔄",
+      "subtype": "Uno",
+      "trigger": "Iemand pakt een cadeau van jou.",
+      "tekst": "In plaats daarvan pak jij een cadeau van die persoon."
+    },
+    {
+      "aantal": 3,
+      "categorie": "reactie",
+      "titel": "Kom-vrij-kaart",
+      "plaatje": "🗝️",
+      "subtype": "Monopoly",
+      "trigger": "Je moet naar de Gevangenis, de Put of de Herberg, of je moet een cadeau weggeven.",
+      "tekst": "Dat gebeurt niet."
+    },
+    {
+      "aantal": 3,
+      "categorie": "reactie",
+      "titel": "Hinderlaag",
+      "plaatje": "🏹",
+      "subtype": "Risk",
+      "trigger": "Iemand doet een Aanval of Belegering op jou.",
+      "tekst": "Jij gooit 2 keer. De hoogste worp telt."
+    },
+    {
+      "aantal": 2,
+      "categorie": "reactie",
+      "titel": "Nee!",
+      "plaatje": "🚫",
+      "subtype": "",
+      "trigger": "Iemand trekt een actiekaart of speelt een reactie.",
+      "tekst": "Die kaart heeft geen effect."
+    },
+    {
+      "aantal": 2,
+      "categorie": "reactie",
+      "titel": "Omleiden",
+      "plaatje": "↪️",
+      "subtype": "",
+      "trigger": "Iemand pakt een cadeau van jou.",
+      "tekst": "Die persoon pakt het in plaats daarvan van iemand die jij aanwijst."
+    },
+    {
+      "aantal": 2,
+      "categorie": "reactie",
+      "titel": "Herkansing",
+      "plaatje": "🍀",
+      "subtype": "",
+      "trigger": "Jij gooit voor een gok, Aanval of Belegering.",
+      "tekst": "Je mag opnieuw gooien."
+    },
+    {
+      "aantal": 2,
+      "categorie": "reactie",
+      "titel": "Saboteur",
+      "plaatje": "🧨",
+      "subtype": "",
+      "trigger": "Iemand anders gooit voor een gok, Aanval of Belegering.",
+      "tekst": "Die persoon moet opnieuw gooien."
+    },
+    {
+      "aantal": 2,
+      "categorie": "reactie",
+      "titel": "Meelifter",
+      "plaatje": "🛷",
+      "subtype": "",
+      "trigger": "Iemand anders wint een Alles-of-Niets-gok.",
+      "tekst": "Jij pakt ook 1 cadeau van dezelfde persoon."
+    },
+    {
+      "aantal": 2,
+      "categorie": "reactie",
+      "titel": "Echo",
+      "plaatje": "🔔",
+      "subtype": "",
+      "trigger": "Iemand trekt een actiekaart.",
+      "tekst": "Jij voert die kaart ook uit, voor jezelf."
+    },
+    {
+      "aantal": 3,
+      "categorie": "bordspel",
+      "titel": "Monopolie",
+      "plaatje": "🎩",
+      "subtype": "Catan",
+      "trigger": null,
+      "tekst": "Noem een soort cadeau, bijv. <i>rond</i>, <i>zacht</i> of <i>in rood papier</i>. Iedereen die zo'n cadeau heeft, geeft er 1 aan jou."
+    },
+    {
+      "aantal": 3,
+      "categorie": "bordspel",
+      "titel": "Haven",
+      "plaatje": "⚓",
+      "subtype": "Catan",
+      "trigger": null,
+      "tekst": "Geef 2 van jouw cadeaus aan iemand. Kies daarna 1 cadeau van die persoon voor jezelf."
+    },
+    {
+      "aantal": 3,
+      "categorie": "bordspel",
+      "titel": "Ga naar de Gevangenis",
+      "plaatje": "🔒",
+      "subtype": "Monopoly",
+      "trigger": null,
+      "tekst": "Sla 2 beurten over. Zolang je vastzit, mag niemand cadeaus van je pakken."
+    },
+    {
+      "aantal": 3,
+      "categorie": "bordspel",
+      "titel": "Je Bent Jarig",
+      "plaatje": "🎂",
+      "subtype": "Monopoly",
+      "trigger": null,
+      "tekst": "Iedereen met meer cadeaus dan jij geeft je er 1."
+    },
+    {
+      "aantal": 3,
+      "categorie": "bordspel",
+      "titel": "De Put",
+      "plaatje": "🕳️",
+      "subtype": "Ganzenbord",
+      "trigger": null,
+      "tekst": "Je mag niets geven of ontvangen, totdat iemand anders een 1 gooit."
+    },
+    {
+      "aantal": 3,
+      "categorie": "bordspel",
+      "titel": "De Herberg",
+      "plaatje": "☕",
+      "subtype": "Ganzenbord",
+      "trigger": null,
+      "tekst": "Sla 1 beurt over. Even warme chocomel drinken."
+    },
+    {
+      "aantal": 3,
+      "categorie": "bordspel",
+      "titel": "Aanval",
+      "plaatje": "⚔️",
+      "subtype": "Risk",
+      "trigger": null,
+      "tekst": "Kies een tegenstander. Gooi allebei: de hoogste worp pakt 1 cadeau van de laagste. Gelijk? De verdediger wint."
+    },
+    {
+      "aantal": 3,
+      "categorie": "bordspel",
+      "titel": "Belegering",
+      "plaatje": "🏰",
+      "subtype": "Risk",
+      "trigger": null,
+      "tekst": "Kies een buur en gooi 3 keer. Bij elke 1 of 6 pak je 1 cadeau van die buur."
+    },
+    {
+      "aantal": 3,
+      "categorie": "bordspel",
+      "titel": "Bondgenoot",
+      "plaatje": "🤝",
+      "subtype": "Risk",
+      "trigger": null,
+      "tekst": "Kies een bondgenoot. Jullie pakken allebei 1 cadeau van iemand naar keuze."
+    },
+    {
+      "aantal": 3,
+      "categorie": "bordspel",
+      "titel": "Beschuldiging",
+      "plaatje": "🔍",
+      "subtype": "Cluedo",
+      "trigger": null,
+      "tekst": "Wijs een cadeau aan en raad wie het heeft meegenomen. Goed geraden? Dan is het van jou."
+    },
+    {
+      "aantal": 3,
+      "categorie": "bordspel",
+      "titel": "Terug naar Huis",
+      "plaatje": "🏠",
+      "subtype": "Mens-erger-je-niet",
+      "trigger": null,
+      "tekst": "Het laatste cadeau dat jij kreeg, gaat terug naar de vorige eigenaar."
+    },
+    {
+      "aantal": 1,
+      "categorie": "gok",
+      "titel": "Alles of Niets",
+      "plaatje": "🎲",
+      "subtype": "Links",
+      "trigger": null,
+      "tekst": "<b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan de persoon links van je.</div><div class='roll hi'><span>4–6</span>Pak 2 van de persoon links van je.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div>"
+    },
+    {
+      "aantal": 1,
+      "categorie": "gok",
+      "titel": "Alles of Niets",
+      "plaatje": "🎲",
+      "subtype": "Rechts",
+      "trigger": null,
+      "tekst": "<b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan de persoon rechts van je.</div><div class='roll hi'><span>4–6</span>Pak 2 van de persoon rechts van je.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div>"
+    },
+    {
+      "aantal": 1,
+      "categorie": "gok",
+      "titel": "Alles of Niets",
+      "plaatje": "🎲",
+      "subtype": "Overkant",
+      "trigger": null,
+      "tekst": "<b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan de persoon tegenover je.</div><div class='roll hi'><span>4–6</span>Pak 2 van de persoon tegenover je.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div>"
+    },
+    {
+      "aantal": 1,
+      "categorie": "gok",
+      "titel": "Alles of Niets",
+      "plaatje": "🎲",
+      "subtype": "Vrije Keus",
+      "trigger": null,
+      "tekst": "<b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan iemand naar keuze.</div><div class='roll hi'><span>4–6</span>Pak 2 van iemand naar keuze.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div>"
+    },
+    {
+      "aantal": 1,
+      "categorie": "gok",
+      "titel": "Alles of Niets",
+      "plaatje": "🎲",
+      "subtype": "Robin Hood",
+      "trigger": null,
+      "tekst": "<b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan de persoon met de minste cadeaus.</div><div class='roll hi'><span>4–6</span>Pak 2 van de persoon met de meeste cadeaus.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div>"
+    },
+    {
+      "aantal": 1,
+      "categorie": "gok",
+      "titel": "Alles of Niets",
+      "plaatje": "🎲",
+      "subtype": "Jong & Oud",
+      "trigger": null,
+      "tekst": "<b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan de jongste speler.</div><div class='roll hi'><span>4–6</span>Pak 2 van de oudste speler.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div>"
+    },
+    {
+      "aantal": 1,
+      "categorie": "gok",
+      "titel": "Alles of Niets",
+      "plaatje": "🎲",
+      "subtype": "Verre Vriend",
+      "trigger": null,
+      "tekst": "<b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan wie het verst van je af zit.</div><div class='roll hi'><span>4–6</span>Pak 2 van wie het verst van je af zit.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div>"
+    },
+    {
+      "aantal": 1,
+      "categorie": "gok",
+      "titel": "Alles of Niets",
+      "plaatje": "🎲",
+      "subtype": "Buren",
+      "trigger": null,
+      "tekst": "<b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan een buur naar keuze.</div><div class='roll hi'><span>4–6</span>Pak 1 van <b>beide</b> buren.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div>"
+    },
+    {
+      "aantal": 1,
+      "categorie": "gok",
+      "titel": "Alles of Niets",
+      "plaatje": "🎲",
+      "subtype": "Duel",
+      "trigger": null,
+      "tekst": "<b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Kies vóór het gooien een speler. Geef die persoon 1.</div><div class='roll hi'><span>4–6</span>Pak 2 van die persoon.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div>"
+    },
+    {
+      "aantal": 1,
+      "categorie": "gok",
+      "titel": "Alles of Niets",
+      "plaatje": "🎲",
+      "subtype": "Rijkdom",
+      "trigger": null,
+      "tekst": "<b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan de persoon met de meeste cadeaus.</div><div class='roll hi'><span>4–6</span>Pak 2 van de persoon met de meeste cadeaus.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div>"
+    },
+    {
+      "aantal": 1,
+      "categorie": "gok",
+      "titel": "Alles of Niets",
+      "plaatje": "🎲",
+      "subtype": "Groot of Klein",
+      "trigger": null,
+      "tekst": "<b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef je grootste cadeau aan iemand naar keuze.</div><div class='roll hi'><span>4–6</span>Pak de 2 kleinste cadeaus van iemand naar keuze.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div>"
+    },
+    {
+      "aantal": 1,
+      "categorie": "gok",
+      "titel": "Alles of Niets",
+      "plaatje": "🎲",
+      "subtype": "Zessengooier",
+      "trigger": null,
+      "tekst": "<b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan wie het laatst een 6 gooide.</div><div class='roll hi'><span>4–6</span>Pak 2 van wie het laatst een 6 gooide.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div>"
+    },
+    {
+      "aantal": 1,
+      "categorie": "iedereen",
+      "titel": "Door naar Links",
+      "plaatje": "⬅️",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Iedereen geeft 1 cadeau door naar links."
+    },
+    {
+      "aantal": 1,
+      "categorie": "iedereen",
+      "titel": "Door naar Rechts",
+      "plaatje": "➡️",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Iedereen geeft 1 cadeau door naar rechts."
+    },
+    {
+      "aantal": 1,
+      "categorie": "iedereen",
+      "titel": "Alles Schuift",
+      "plaatje": "🔁",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Iedereen schuift <b>alle</b> cadeaus 1 plek op naar rechts."
+    },
+    {
+      "aantal": 1,
+      "categorie": "iedereen",
+      "titel": "Andersom",
+      "plaatje": "🔃",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "De speelrichting draait om."
+    },
+    {
+      "aantal": 1,
+      "categorie": "iedereen",
+      "titel": "Eerlijk Delen",
+      "plaatje": "⚖️",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Iedereen met meer dan 3 cadeaus geeft er 1 aan de persoon met de minste."
+    },
+    {
+      "aantal": 1,
+      "categorie": "iedereen",
+      "titel": "Stoelendans",
+      "plaatje": "🪑",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Iedereen schuift 2 plekken op. De cadeaus blijven liggen!"
+    },
+    {
+      "aantal": 1,
+      "categorie": "ontvangen",
+      "titel": "Van Links",
+      "plaatje": "🎁",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Pak een cadeau van de persoon links van je."
+    },
+    {
+      "aantal": 1,
+      "categorie": "ontvangen",
+      "titel": "Van Rechts",
+      "plaatje": "🧦",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Pak een cadeau van de persoon rechts van je."
+    },
+    {
+      "aantal": 1,
+      "categorie": "ontvangen",
+      "titel": "Van de Overkant",
+      "plaatje": "🧸",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Pak een cadeau van de persoon tegenover je."
+    },
+    {
+      "aantal": 1,
+      "categorie": "ontvangen",
+      "titel": "Vrije Keus",
+      "plaatje": "🎀",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Pak een cadeau van iemand naar keuze."
+    },
+    {
+      "aantal": 1,
+      "categorie": "ontvangen",
+      "titel": "Grote Stapel",
+      "plaatje": "⛄",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Pak een cadeau van de persoon met de meeste cadeaus."
+    },
+    {
+      "aantal": 1,
+      "categorie": "ontvangen",
+      "titel": "Jong Geleerd",
+      "plaatje": "🍪",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Pak een cadeau van de jongste speler."
+    },
+    {
+      "aantal": 1,
+      "categorie": "ontvangen",
+      "titel": "Na de Taart",
+      "plaatje": "🧁",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Pak een cadeau van de persoon die het laatst jarig was."
+    },
+    {
+      "aantal": 1,
+      "categorie": "ontvangen",
+      "titel": "Snelle Hand",
+      "plaatje": "✋",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Pak een cadeau van de persoon die als eerste de dobbelsteen aanraakt."
+    },
+    {
+      "aantal": 1,
+      "categorie": "ontvangen",
+      "titel": "Twee Verder",
+      "plaatje": "🦌",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Pak een cadeau van de persoon die 2 plekken links van je zit."
+    },
+    {
+      "aantal": 1,
+      "categorie": "geven",
+      "titel": "Naar Links",
+      "plaatje": "🎄",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Geef een cadeau aan de persoon links van je."
+    },
+    {
+      "aantal": 1,
+      "categorie": "geven",
+      "titel": "Naar Rechts",
+      "plaatje": "🕯️",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Geef een cadeau aan de persoon rechts van je."
+    },
+    {
+      "aantal": 1,
+      "categorie": "geven",
+      "titel": "Naar de Overkant",
+      "plaatje": "❄️",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Geef een cadeau aan de persoon tegenover je."
+    },
+    {
+      "aantal": 1,
+      "categorie": "geven",
+      "titel": "Vrije Keus",
+      "plaatje": "💝",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Geef een cadeau aan iemand naar keuze."
+    },
+    {
+      "aantal": 1,
+      "categorie": "geven",
+      "titel": "Kerstgedachte",
+      "plaatje": "🤗",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Geef een cadeau aan de persoon met de minste cadeaus."
+    },
+    {
+      "aantal": 1,
+      "categorie": "geven",
+      "titel": "Bijna Jarig",
+      "plaatje": "🎈",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Geef een cadeau aan de persoon die als eerstvolgende jarig is."
+    },
+    {
+      "aantal": 1,
+      "categorie": "geven",
+      "titel": "Kleurmatch",
+      "plaatje": "🎨",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Geef een cadeau aan iemand met dezelfde kleur kleding als jij."
+    },
+    {
+      "aantal": 1,
+      "categorie": "geven",
+      "titel": "Groot Gebaar",
+      "plaatje": "🌟",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Geef je <b>grootste</b> cadeau aan iemand naar keuze."
+    },
+    {
+      "aantal": 1,
+      "categorie": "geven",
+      "titel": "Nog Niks Gehad",
+      "plaatje": "🧑‍🎄",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Geef een cadeau aan iemand die nog geen kaartje heeft gehad."
+    },
+    {
+      "aantal": 2,
+      "categorie": "geven",
+      "titel": "Voor de Organisator",
+      "plaatje": "🙏",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Geef een cadeau aan de organisator. Bedankt voor het regelen!"
+    },
+    {
+      "aantal": 1,
+      "categorie": "ruilen",
+      "titel": "Ruil Overkant",
+      "plaatje": "🔀",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Ruil een cadeau met de persoon tegenover je."
+    },
+    {
+      "aantal": 1,
+      "categorie": "ruilen",
+      "titel": "Ruil Vrij",
+      "plaatje": "🤲",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Ruil een cadeau met iemand naar keuze."
+    },
+    {
+      "aantal": 1,
+      "categorie": "ruilen",
+      "titel": "Grote Ruil",
+      "plaatje": "📦",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Ruil <b>al</b> je cadeaus met de persoon links van je."
+    },
+    {
+      "aantal": 1,
+      "categorie": "ruilen",
+      "titel": "Groot voor Klein",
+      "plaatje": "🔃",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Ruil je grootste cadeau tegen het kleinste cadeau van iemand naar keuze."
+    },
+    {
+      "aantal": 1,
+      "categorie": "ruilen",
+      "titel": "Blinde Ruil",
+      "plaatje": "🙈",
+      "subtype": "",
+      "trigger": null,
+      "tekst": "Doe je ogen dicht. De persoon rechts van je kiest welk cadeau van jou weggaat en wat je terugkrijgt."
+    }
+  ]
+}
