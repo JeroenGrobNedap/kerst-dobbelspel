@@ -39,7 +39,7 @@
   padding: 1.4mm 1.8mm; overflow: hidden; display: flex; align-items: center; }
 .fit { width: 100%; font-family: 'Crimson Text', Georgia, serif; font-size: 10pt; line-height: 1.18; color: #1b1b1b; }
 .trigger { font-style: italic; border-bottom: 0.25mm solid #d6c9a8; padding-bottom: 0.8mm; margin-bottom: 0.8mm; }
-.trigger b { font-style: normal; color: var(--c); }
+.trigger .keep { font-style: normal; font-weight: 700; font-size: .78em; color: #fff; background: var(--c); border-radius: 0.8mm; padding: 0 1mm; margin-right: 0.6mm; text-transform: uppercase; letter-spacing: .03em; }
 .roll { display: flex; gap: 1.2mm; align-items: baseline; margin-top: 0.8mm; }
 .roll span { flex: none; font-weight: 700; font-size: .85em; color: #fff; border-radius: 0.8mm; padding: 0 1mm; }
 .roll.lo span { background: #a3161a; } .roll.hi span { background: #1f6b34; }
@@ -100,7 +100,7 @@ h1 { font-family:'Cinzel', Georgia, serif; font-size: 26px; margin: 0; color: va
 <li><b>Ronde 2:</b> gooi weer om de beurt. Bij een 1 of 6 trek je een kaart en voer je hem uit.</li>
 <li>Is de tijd op? Dan houdt iedereen wat er voor zich ligt.</li>
 </ol>
-<p><b>Reacties</b> (paars) bewaar je dicht voor je, maximaal 3 tegelijk. Je speelt ze alleen bij de trigger op de kaart; daarna gaan ze weg. Op een reactie mag je weer reageren: de laatst gespeelde kaart gaat eerst.</p>
+<p><b>Reacties</b> (paars) voer je niet meteen uit. Je <b>bewaart</b> ze dicht voor je, maximaal 3 tegelijk. Gebeurt wat er achter <i>Speel als</i> op de kaart staat? Dan mag je hem spelen, ook als je niet aan de beurt bent. Daarna gaat hij weg. Op een reactie mag je weer reageren: de laatst gespeelde kaart gaat eerst.</p>
 <p><b>Alles of Niets</b>: durf je de gok niet aan? Geef de kaart aan iemand anders, die gooit dan voor zichzelf.</p>
 </details>
 <details class="sum"><summary>📊 Verdeling van de 108 kaarten</summary>
@@ -109,135 +109,135 @@ h1 { font-family:'Cinzel', Georgia, serif; font-size: 26px; margin: 0; color: va
   <input class="search" type="search" placeholder="Zoek een kaart…" aria-label="Zoek een kaart">
   <div class="chips"><button class='chip on' data-f='alle'>Alle <b>108</b></button><button class='chip' data-f='reactie' style='--c:#6a2c91;--l:#b98fd6'><i></i>Reactie <b>32</b></button><button class='chip' data-f='bordspel' style='--c:#8a5a2b;--l:#d9b48a'><i></i>Bordspel <b>33</b></button><button class='chip' data-f='gok' style='--c:#1f1f1f;--l:#d4af37'><i></i>Gok <b>12</b></button><button class='chip' data-f='iedereen' style='--c:#8c9ba5;--l:#e9eef1'><i></i>Iedereen <b>6</b></button><button class='chip' data-f='ontvangen' style='--c:#1f6b34;--l:#8fcf9c'><i></i>Ontvangen <b>9</b></button><button class='chip' data-f='geven' style='--c:#a3161a;--l:#ef9a9a'><i></i>Geven <b>11</b></button><button class='chip' data-f='ruilen' style='--c:#1c4f96;--l:#90b4e8'><i></i>Ruilen <b>5</b></button></div>
 </div>
-<main class="grid"><button class="item" data-cat="reactie" data-i="0" data-search="+2 uno jij pakt een cadeau van iemand, óf iemand pakt een cadeau van jou.  jij pakt:  pak er nog 2 extra van die persoon.  iemand pakt van jou:  dat gaat niet door, en die persoon geeft jóu 1 cadeau.  stapelen:  reageert iemand met een +2, dan draait het om en wordt het +4, dan +6, enz. reactie">
+<main class="grid"><button class="item" data-cat="reactie" data-i="0" data-search="+1 uno jij een cadeau pakt, óf als iemand een cadeau van jou pakt.  jij pakt?  pak er nog 1 extra.  iemand pakt van jou?  dat gaat niet door. jij krijgt juist 1 cadeau van die persoon.  terugslaan:  de ander mag een eigen +1 spelen. wie de laatste +1 legt, krijgt 1 cadeau per gespeelde +1. reactie">
   <div class="cw">
 <div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
   <div class="frame">
-    <div class="titlebar"><span class="name">+2</span><span class="pip">⚡</span></div>
-    <div class="art"><span><b class='bigtxt'>+2</b></span></div>
+    <div class="titlebar"><span class="name">+1</span><span class="pip">⚡</span></div>
+    <div class="art"><span><b class='bigtxt'>+1</b></span></div>
     <div class="typeline">Reactie — Uno</div>
-    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Jij pakt een cadeau van iemand, óf iemand pakt een cadeau van jou.</div><div class="effect"><b>Jij pakt:</b> pak er nog 2 extra van die persoon.<br><b>Iemand pakt van jou:</b> dat gaat niet door, en die persoon geeft jóu 1 cadeau.<br><b>Stapelen:</b> reageert iemand met een +2, dan draait het om en wordt het +4, dan +6, enz.</div></div></div>
+    <div class="textbox"><div class="fit"><div class='trigger'><span class='keep'>Bewaar</span> Speel als jij een cadeau pakt, óf als iemand een cadeau van jou pakt.</div><div class="effect"><b>Jij pakt?</b> Pak er nog 1 extra.<br><b>Iemand pakt van jou?</b> Dat gaat niet door. Jij krijgt juist 1 cadeau van die persoon.<br><b>Terugslaan:</b> de ander mag een eigen +1 spelen. Wie de laatste +1 legt, krijgt 1 cadeau per gespeelde +1.</div></div></div>
     <div class="footer">Kerst Dobbelspel</div>
   </div>
 </div></div>
-  <span class="cnt">×5</span></button><button class="item" data-cat="reactie" data-i="1" data-search="de rover catan iemand komt op 5 of meer cadeaus. die persoon geeft de helft van de cadeaus (naar beneden afgerond) aan iemand die jij kiest. reactie">
+  <span class="cnt">×5</span></button><button class="item" data-cat="reactie" data-i="1" data-search="de rover catan iemand 5 of meer cadeaus heeft. die persoon geeft de helft van de cadeaus weg aan iemand die jij kiest.  bijv. 5 cadeaus → 2 weg, 8 cadeaus → 4 weg.  reactie">
   <div class="cw">
 <div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
   <div class="frame">
     <div class="titlebar"><span class="name">De Rover</span><span class="pip">⚡</span></div>
     <div class="art"><span>🦝</span></div>
     <div class="typeline">Reactie — Catan</div>
-    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Iemand komt op 5 of meer cadeaus.</div><div class="effect">Die persoon geeft de helft van de cadeaus (naar beneden afgerond) aan iemand die jij kiest.</div></div></div>
+    <div class="textbox"><div class="fit"><div class='trigger'><span class='keep'>Bewaar</span> Speel als iemand 5 of meer cadeaus heeft.</div><div class="effect">Die persoon geeft de helft van de cadeaus weg aan iemand die jij kiest.<br><i>Bijv. 5 cadeaus → 2 weg, 8 cadeaus → 4 weg.</i></div></div></div>
     <div class="footer">Kerst Dobbelspel</div>
   </div>
 </div></div>
-  <span class="cnt">×3</span></button><button class="item" data-cat="reactie" data-i="2" data-search="grootste riddermacht catan er wordt een rover of een iedereen-kaart gespeeld. die kaart geldt niet voor jou. reactie">
+  <span class="cnt">×3</span></button><button class="item" data-cat="reactie" data-i="2" data-search="grootste riddermacht catan er een rover of een iedereen-kaart wordt gespeeld. jij doet niet mee met die kaart. je houdt al je cadeaus. reactie">
   <div class="cw">
 <div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
   <div class="frame">
     <div class="titlebar"><span class="name">Grootste Riddermacht</span><span class="pip">⚡</span></div>
     <div class="art"><span>🛡️</span></div>
     <div class="typeline">Reactie — Catan</div>
-    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Er wordt een Rover of een Iedereen-kaart gespeeld.</div><div class="effect">Die kaart geldt niet voor jou.</div></div></div>
+    <div class="textbox"><div class="fit"><div class='trigger'><span class='keep'>Bewaar</span> Speel als er een Rover of een Iedereen-kaart wordt gespeeld.</div><div class="effect">Jij doet niet mee met die kaart. Je houdt al je cadeaus.</div></div></div>
     <div class="footer">Kerst Dobbelspel</div>
   </div>
 </div></div>
-  <span class="cnt">×3</span></button><button class="item" data-cat="reactie" data-i="3" data-search="keer om uno iemand pakt een cadeau van jou. in plaats daarvan pak jij een cadeau van die persoon. reactie">
+  <span class="cnt">×3</span></button><button class="item" data-cat="reactie" data-i="3" data-search="keer om uno iemand een cadeau van jou wil pakken. omgekeerd! jij houdt je cadeau en pakt juist een cadeau van die persoon. reactie">
   <div class="cw">
 <div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
   <div class="frame">
     <div class="titlebar"><span class="name">Keer Om</span><span class="pip">⚡</span></div>
     <div class="art"><span>🔄</span></div>
     <div class="typeline">Reactie — Uno</div>
-    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Iemand pakt een cadeau van jou.</div><div class="effect">In plaats daarvan pak jij een cadeau van die persoon.</div></div></div>
+    <div class="textbox"><div class="fit"><div class='trigger'><span class='keep'>Bewaar</span> Speel als iemand een cadeau van jou wil pakken.</div><div class="effect">Omgekeerd! Jij houdt je cadeau en pakt juist een cadeau van die persoon.</div></div></div>
     <div class="footer">Kerst Dobbelspel</div>
   </div>
 </div></div>
-  <span class="cnt">×3</span></button><button class="item" data-cat="reactie" data-i="4" data-search="kom-vrij-kaart monopoly je moet naar de gevangenis, de put of de herberg, of je moet een cadeau weggeven. dat gebeurt niet. reactie">
+  <span class="cnt">×3</span></button><button class="item" data-cat="reactie" data-i="4" data-search="kom-vrij-kaart monopoly je een cadeau moet weggeven, of naar de gevangenis, de put of de herberg moet. dat hoeft niet. er gebeurt niets met jou. reactie">
   <div class="cw">
 <div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
   <div class="frame">
     <div class="titlebar"><span class="name">Kom-vrij-kaart</span><span class="pip">⚡</span></div>
     <div class="art"><span>🗝️</span></div>
     <div class="typeline">Reactie — Monopoly</div>
-    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Je moet naar de Gevangenis, de Put of de Herberg, of je moet een cadeau weggeven.</div><div class="effect">Dat gebeurt niet.</div></div></div>
+    <div class="textbox"><div class="fit"><div class='trigger'><span class='keep'>Bewaar</span> Speel als je een cadeau moet weggeven, of naar de Gevangenis, de Put of de Herberg moet.</div><div class="effect">Dat hoeft niet. Er gebeurt niets met jou.</div></div></div>
     <div class="footer">Kerst Dobbelspel</div>
   </div>
 </div></div>
-  <span class="cnt">×3</span></button><button class="item" data-cat="reactie" data-i="5" data-search="hinderlaag risk iemand doet een aanval of belegering op jou. jij gooit 2 keer. de hoogste worp telt. reactie">
+  <span class="cnt">×3</span></button><button class="item" data-cat="reactie" data-i="5" data-search="hinderlaag risk iemand een aanval of belegering op jou doet.  aanval:  jij gooit 2 keer en de hoogste worp telt.  belegering:  de ander gooit maar 2 keer in plaats van 3. reactie">
   <div class="cw">
 <div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
   <div class="frame">
     <div class="titlebar"><span class="name">Hinderlaag</span><span class="pip">⚡</span></div>
     <div class="art"><span>🏹</span></div>
     <div class="typeline">Reactie — Risk</div>
-    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Iemand doet een Aanval of Belegering op jou.</div><div class="effect">Jij gooit 2 keer. De hoogste worp telt.</div></div></div>
+    <div class="textbox"><div class="fit"><div class='trigger'><span class='keep'>Bewaar</span> Speel als iemand een Aanval of Belegering op jou doet.</div><div class="effect"><b>Aanval:</b> jij gooit 2 keer en de hoogste worp telt.<br><b>Belegering:</b> de ander gooit maar 2 keer in plaats van 3.</div></div></div>
     <div class="footer">Kerst Dobbelspel</div>
   </div>
 </div></div>
-  <span class="cnt">×3</span></button><button class="item" data-cat="reactie" data-i="6" data-search="nee!  iemand trekt een actiekaart of speelt een reactie. die kaart heeft geen effect. reactie">
+  <span class="cnt">×3</span></button><button class="item" data-cat="reactie" data-i="6" data-search="nee!  iemand anders een kaart trekt of speelt. die kaart doet niets. hij gaat meteen weg.  een nee! kun je ook weer stoppen met een nee!  reactie">
   <div class="cw">
 <div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
   <div class="frame">
     <div class="titlebar"><span class="name">Nee!</span><span class="pip">⚡</span></div>
     <div class="art"><span>🚫</span></div>
     <div class="typeline">Reactie</div>
-    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Iemand trekt een actiekaart of speelt een reactie.</div><div class="effect">Die kaart heeft geen effect.</div></div></div>
+    <div class="textbox"><div class="fit"><div class='trigger'><span class='keep'>Bewaar</span> Speel als iemand anders een kaart trekt of speelt.</div><div class="effect">Die kaart doet niets. Hij gaat meteen weg.<br><i>Een Nee! kun je ook weer stoppen met een Nee!</i></div></div></div>
     <div class="footer">Kerst Dobbelspel</div>
   </div>
 </div></div>
-  <span class="cnt">×2</span></button><button class="item" data-cat="reactie" data-i="7" data-search="omleiden  iemand pakt een cadeau van jou. die persoon pakt het in plaats daarvan van iemand die jij aanwijst. reactie">
+  <span class="cnt">×2</span></button><button class="item" data-cat="reactie" data-i="7" data-search="uno-reverse  iemand een cadeau van jou wil pakken. wijs iemand anders aan. die persoon geeft het cadeau in plaats van jij. reactie">
   <div class="cw">
 <div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
   <div class="frame">
-    <div class="titlebar"><span class="name">Omleiden</span><span class="pip">⚡</span></div>
+    <div class="titlebar"><span class="name">Uno-Reverse</span><span class="pip">⚡</span></div>
     <div class="art"><span>↪️</span></div>
     <div class="typeline">Reactie</div>
-    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Iemand pakt een cadeau van jou.</div><div class="effect">Die persoon pakt het in plaats daarvan van iemand die jij aanwijst.</div></div></div>
+    <div class="textbox"><div class="fit"><div class='trigger'><span class='keep'>Bewaar</span> Speel als iemand een cadeau van jou wil pakken.</div><div class="effect">Wijs iemand anders aan. Die persoon geeft het cadeau in plaats van jij.</div></div></div>
     <div class="footer">Kerst Dobbelspel</div>
   </div>
 </div></div>
-  <span class="cnt">×2</span></button><button class="item" data-cat="reactie" data-i="8" data-search="herkansing  jij gooit voor een gok, aanval of belegering. je mag opnieuw gooien. reactie">
+  <span class="cnt">×2</span></button><button class="item" data-cat="reactie" data-i="8" data-search="herkansing  jij net hebt gegooid voor een gok, aanval of belegering. gooi nog een keer. de nieuwe worp telt. reactie">
   <div class="cw">
 <div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
   <div class="frame">
     <div class="titlebar"><span class="name">Herkansing</span><span class="pip">⚡</span></div>
     <div class="art"><span>🍀</span></div>
     <div class="typeline">Reactie</div>
-    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Jij gooit voor een gok, Aanval of Belegering.</div><div class="effect">Je mag opnieuw gooien.</div></div></div>
+    <div class="textbox"><div class="fit"><div class='trigger'><span class='keep'>Bewaar</span> Speel als jij net hebt gegooid voor een gok, Aanval of Belegering.</div><div class="effect">Gooi nog een keer. De nieuwe worp telt.</div></div></div>
     <div class="footer">Kerst Dobbelspel</div>
   </div>
 </div></div>
-  <span class="cnt">×2</span></button><button class="item" data-cat="reactie" data-i="9" data-search="saboteur  iemand anders gooit voor een gok, aanval of belegering. die persoon moet opnieuw gooien. reactie">
+  <span class="cnt">×2</span></button><button class="item" data-cat="reactie" data-i="9" data-search="saboteur  iemand anders net heeft gegooid voor een gok, aanval of belegering. die persoon moet nog een keer gooien. de nieuwe worp telt. reactie">
   <div class="cw">
 <div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
   <div class="frame">
     <div class="titlebar"><span class="name">Saboteur</span><span class="pip">⚡</span></div>
     <div class="art"><span>🧨</span></div>
     <div class="typeline">Reactie</div>
-    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Iemand anders gooit voor een gok, Aanval of Belegering.</div><div class="effect">Die persoon moet opnieuw gooien.</div></div></div>
+    <div class="textbox"><div class="fit"><div class='trigger'><span class='keep'>Bewaar</span> Speel als iemand anders net heeft gegooid voor een gok, Aanval of Belegering.</div><div class="effect">Die persoon moet nog een keer gooien. De nieuwe worp telt.</div></div></div>
     <div class="footer">Kerst Dobbelspel</div>
   </div>
 </div></div>
-  <span class="cnt">×2</span></button><button class="item" data-cat="reactie" data-i="10" data-search="meelifter  iemand anders wint een alles-of-niets-gok. jij pakt ook 1 cadeau van dezelfde persoon. reactie">
+  <span class="cnt">×2</span></button><button class="item" data-cat="reactie" data-i="10" data-search="meelifter  iemand anders een alles-of-niets-gok wint (4–6 gooit). jij pakt ook 1 cadeau van dezelfde persoon. reactie">
   <div class="cw">
 <div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
   <div class="frame">
     <div class="titlebar"><span class="name">Meelifter</span><span class="pip">⚡</span></div>
     <div class="art"><span>🛷</span></div>
     <div class="typeline">Reactie</div>
-    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Iemand anders wint een Alles-of-Niets-gok.</div><div class="effect">Jij pakt ook 1 cadeau van dezelfde persoon.</div></div></div>
+    <div class="textbox"><div class="fit"><div class='trigger'><span class='keep'>Bewaar</span> Speel als iemand anders een Alles-of-Niets-gok wint (4–6 gooit).</div><div class="effect">Jij pakt ook 1 cadeau van dezelfde persoon.</div></div></div>
     <div class="footer">Kerst Dobbelspel</div>
   </div>
 </div></div>
-  <span class="cnt">×2</span></button><button class="item" data-cat="reactie" data-i="11" data-search="echo  iemand trekt een actiekaart. jij voert die kaart ook uit, voor jezelf. reactie">
+  <span class="cnt">×2</span></button><button class="item" data-cat="reactie" data-i="11" data-search="echo  iemand anders een actiekaart trekt. jij doet die kaart ook, alsof je hem zelf had getrokken. reactie">
   <div class="cw">
 <div class="card cat-reactie" style="--c:#6a2c91;--l:#b98fd6">
   <div class="frame">
     <div class="titlebar"><span class="name">Echo</span><span class="pip">⚡</span></div>
     <div class="art"><span>🔔</span></div>
     <div class="typeline">Reactie</div>
-    <div class="textbox"><div class="fit"><div class='trigger'><b>Wanneer:</b> Iemand trekt een actiekaart.</div><div class="effect">Jij voert die kaart ook uit, voor jezelf.</div></div></div>
+    <div class="textbox"><div class="fit"><div class='trigger'><span class='keep'>Bewaar</span> Speel als iemand anders een actiekaart trekt.</div><div class="effect">Jij doet die kaart ook, alsof je hem zelf had getrokken.</div></div></div>
     <div class="footer">Kerst Dobbelspel</div>
   </div>
 </div></div>

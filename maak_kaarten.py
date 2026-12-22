@@ -24,8 +24,8 @@ rules = [
               "<b>Ronde 2:</b> gooi weer om de beurt. Bij een 1 of 6 trek je een kaart en voer je hem uit.<br>"
               "Is de tijd op? Dan houdt iedereen wat er voor zich ligt."),
     dict(cat="reactie", title="Spelregels", art="⚡", sub="Reacties", trigger=None, rules=True,
-         text="Reacties bewaar je dicht voor je. Je mag er <b>max. 3</b> hebben.<br>"
-              "Speel een reactie alleen bij de trigger op de kaart; daarna gaat hij weg.<br>"
+         text="Een reactie voer je niet meteen uit: je <b>bewaart</b> hem dicht voor je (max. 3).<br>"
+              "Gebeurt wat er achter <i>Speel als</i> staat? Dan mag je hem spelen. Daarna gaat hij weg.<br>"
               "Op een reactie mag je weer reageren. De laatst gespeelde kaart gaat eerst."),
 ]
 
@@ -33,7 +33,7 @@ rules = [
 def card_html(c, num, footer=None):
     cat = CATS[c["cat"]]
     typeline = cat["label"] + (f" — {html.escape(c['sub'])}" if c["sub"] else "")
-    trig = f"<div class='trigger'><b>Wanneer:</b> {c['trigger']}</div>" if c.get("trigger") else ""
+    trig = f"<div class='trigger'><span class='keep'>Bewaar</span> Speel als {c['trigger']}</div>" if c.get("trigger") else ""
     if footer is None:
         footer = "Kerst Dobbelspel" + (f" · {num}/{TOTAL}" if num else "")
     return f"""
@@ -88,7 +88,7 @@ html, body { margin: 0; background: #fff; }
   padding: 1.4mm 1.8mm; overflow: hidden; display: flex; align-items: center; }
 .fit { width: 100%; font-family: 'Crimson Text', Georgia, serif; font-size: 10pt; line-height: 1.18; color: #1b1b1b; }
 .trigger { font-style: italic; border-bottom: 0.25mm solid #d6c9a8; padding-bottom: 0.8mm; margin-bottom: 0.8mm; }
-.trigger b { font-style: normal; color: var(--c); }
+.trigger .keep { font-style: normal; font-weight: 700; font-size: .78em; color: #fff; background: var(--c); border-radius: 0.8mm; padding: 0 1mm; margin-right: 0.6mm; text-transform: uppercase; letter-spacing: .03em; }
 .roll { display: flex; gap: 1.2mm; align-items: baseline; margin-top: 0.8mm; }
 .roll span { flex: none; font-weight: 700; font-size: .85em; color: #fff; border-radius: 0.8mm; padding: 0 1mm; }
 .roll.lo span { background: #a3161a; } .roll.hi span { background: #1f6b34; }
@@ -162,7 +162,7 @@ rules_html = """
 <li><b>Ronde 2:</b> gooi weer om de beurt. Bij een 1 of 6 trek je een kaart en voer je hem uit.</li>
 <li>Is de tijd op? Dan houdt iedereen wat er voor zich ligt.</li>
 </ol>
-<p><b>Reacties</b> (paars) bewaar je dicht voor je, maximaal 3 tegelijk. Je speelt ze alleen bij de trigger op de kaart; daarna gaan ze weg. Op een reactie mag je weer reageren: de laatst gespeelde kaart gaat eerst.</p>
+<p><b>Reacties</b> (paars) voer je niet meteen uit. Je <b>bewaart</b> ze dicht voor je, maximaal 3 tegelijk. Gebeurt wat er achter <i>Speel als</i> op de kaart staat? Dan mag je hem spelen, ook als je niet aan de beurt bent. Daarna gaat hij weg. Op een reactie mag je weer reageren: de laatst gespeelde kaart gaat eerst.</p>
 <p><b>Alles of Niets</b>: durf je de gok niet aan? Geef de kaart aan iemand anders, die gooit dan voor zichzelf.</p>
 </details>"""
 
