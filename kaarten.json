@@ -50,8 +50,8 @@
       "titel": "+1",
       "plaatje": "<b class='bigtxt'>+1</b>",
       "subtype": "Uno",
-      "trigger": "jij een cadeau pakt, óf als iemand een cadeau van jou pakt.",
-      "tekst": "<b>Jij pakt?</b> Pak er nog 1 extra.<br><b>Iemand pakt van jou?</b> Dat gaat niet door. Jij krijgt juist 1 cadeau van die persoon.<br><b>Terugslaan:</b> de ander mag een eigen +1 spelen. Wie de laatste +1 legt, krijgt 1 cadeau per gespeelde +1."
+      "trigger": "jij een cadeau van iemand pakt.",
+      "tekst": "Pak er nog 1 extra van die persoon.<br><b>Terugslaan:</b> de ander mag een eigen +1 spelen. Wie de laatste +1 legt, krijgt 1 cadeau per gespeelde +1."
     },
     {
       "aantal": 3,
@@ -60,7 +60,7 @@
       "plaatje": "🦝",
       "subtype": "Catan",
       "trigger": "iemand 5 of meer cadeaus heeft.",
-      "tekst": "Die persoon geeft de helft van de cadeaus weg aan iemand die jij kiest.<br><i>Bijv. 5 cadeaus → 2 weg, 8 cadeaus → 4 weg.</i>"
+      "tekst": "Die persoon geeft de helft van de cadeaus weg. Jij verdeelt ze over de andere spelers (niet aan jezelf).<br><i>Bijv. 5 cadeaus → 2 weg, 8 cadeaus → 4 weg.</i>"
     },
     {
       "aantal": 3,
@@ -68,7 +68,7 @@
       "titel": "Grootste Riddermacht",
       "plaatje": "🛡️",
       "subtype": "Catan",
-      "trigger": "er een Rover of een Iedereen-kaart wordt gespeeld.",
+      "trigger": "er een Rover, Monopolie, Je Bent Jarig of Iedereen-kaart wordt gespeeld.",
       "tekst": "Jij doet niet mee met die kaart. Je houdt al je cadeaus."
     },
     {
@@ -104,8 +104,8 @@
       "titel": "Hinderlaag",
       "plaatje": "🏹",
       "subtype": "Risk",
-      "trigger": "iemand een Aanval of Belegering op jou doet.",
-      "tekst": "<b>Aanval:</b> jij gooit 2 keer en de hoogste worp telt.<br><b>Belegering:</b> de ander gooit maar 2 keer in plaats van 3."
+      "trigger": "iemand een cadeau van jou wil pakken, of een Aanval of Belegering op jou doet.",
+      "tekst": "<b>Pakken:</b> gooi. Bij 4–6 gaat het niet door.<br><b>Aanval:</b> jij gooit 2 keer, de hoogste telt.<br><b>Belegering:</b> de ander gooit 2 keer in plaats van 3."
     },
     {
       "aantal": 2,
@@ -140,8 +140,8 @@
       "titel": "Meelifter",
       "plaatje": "🛷",
       "subtype": "",
-      "trigger": "iemand anders een Alles-of-Niets-gok wint (4–6 gooit).",
-      "tekst": "Jij pakt ook 1 cadeau van dezelfde persoon."
+      "trigger": "iemand anders een Alles-of-Niets-gok, Aanval of Belegering wint.",
+      "tekst": "Jij pakt ook 1 cadeau van degene die verloor."
     },
     {
       "aantal": 2,
@@ -159,7 +159,7 @@
       "plaatje": "🎩",
       "subtype": "Catan",
       "trigger": null,
-      "tekst": "Noem een soort cadeau, bijv. <i>rond</i>, <i>zacht</i> of <i>in rood papier</i>. Iedereen die zo'n cadeau heeft, geeft er 1 aan jou."
+      "tekst": "Noem een soort cadeau, bijv. <i>rond</i>, <i>zacht</i> of <i>in rood papier</i>. Iedereen die zo'n cadeau heeft, geeft er 1 aan jou. Je krijgt er <b>maximaal 3</b>."
     },
     {
       "aantal": 3,
@@ -168,7 +168,7 @@
       "plaatje": "⚓",
       "subtype": "Catan",
       "trigger": null,
-      "tekst": "Geef 2 van jouw cadeaus aan iemand. Kies daarna 1 cadeau van die persoon voor jezelf."
+      "tekst": "Geef 2 van jouw cadeaus aan iemand. Kies daarna 2 cadeaus van die persoon voor jezelf."
     },
     {
       "aantal": 3,
@@ -177,7 +177,7 @@
       "plaatje": "🔒",
       "subtype": "Monopoly",
       "trigger": null,
-      "tekst": "Je zit vast. Op je beurt gooi je om vrij te komen: bij een <b>1 of 6</b> ben je vrij (je trekt die beurt geen kaart).<br>Zolang je vastzit, mag niemand cadeaus van je pakken."
+      "tekst": "Je zit vast. Op je beurt gooi je om vrij te komen: bij een <b>1 of 6</b> ben je vrij (je trekt die beurt geen kaart).<br>Zolang je vastzit, mag niemand van je pakken, maar je krijgt ook niets."
     },
     {
       "aantal": 3,
@@ -213,7 +213,7 @@
       "plaatje": "⚔️",
       "subtype": "Risk",
       "trigger": null,
-      "tekst": "Kies een tegenstander. Gooi allebei: de hoogste worp pakt 1 cadeau van de laagste. Gelijk? De verdediger wint."
+      "tekst": "Kies een tegenstander. Gooi allebei: de hoogste worp pakt 1 cadeau van de laagste. Gelijk? Gooi opnieuw."
     },
     {
       "aantal": 3,
@@ -222,7 +222,7 @@
       "plaatje": "🏰",
       "subtype": "Risk",
       "trigger": null,
-      "tekst": "Kies een buur en gooi 3 keer. Bij elke 1 of 6 pak je 1 cadeau van die buur."
+      "tekst": "Kies een buur en gooi 3 keer. Bij elke <b>1, 5 of 6</b> pak je 1 cadeau van die buur."
     },
     {
       "aantal": 3,
@@ -330,7 +330,7 @@
       "plaatje": "🎲",
       "subtype": "Duel",
       "trigger": null,
-      "tekst": "<b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Kies vóór het gooien een speler. Geef die persoon 1.</div><div class='roll hi'><span>4–6</span>Pak 2 van die persoon.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div>"
+      "tekst": "<b>Waag een gok! Kies eerst een speler. Gooi dan nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan die persoon.</div><div class='roll hi'><span>4–6</span>Pak 2 van die persoon.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div>"
     },
     {
       "aantal": 1,
