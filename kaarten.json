@@ -74,11 +74,20 @@
     {
       "aantal": 3,
       "categorie": "reactie",
-      "titel": "Keer Om",
+      "titel": "Uno-Reverse",
       "plaatje": "🔄",
       "subtype": "Uno",
       "trigger": "iemand een cadeau van jou wil pakken.",
       "tekst": "Omgekeerd! Jij houdt je cadeau en pakt juist een cadeau van die persoon."
+    },
+    {
+      "aantal": 2,
+      "categorie": "reactie",
+      "titel": "Afketsen",
+      "plaatje": "🏓",
+      "subtype": "",
+      "trigger": "iemand jou kiest of aanwijst met een kaart (pakken, geven, ruilen, Aanval…).",
+      "tekst": "Wijs iemand anders aan. De kaart geldt nu voor die persoon in plaats van jou."
     },
     {
       "aantal": 3,
@@ -106,15 +115,6 @@
       "subtype": "",
       "trigger": "iemand anders een kaart trekt of speelt.",
       "tekst": "Die kaart doet niets. Hij gaat meteen weg.<br><i>Een Nee! kun je ook weer stoppen met een Nee!</i>"
-    },
-    {
-      "aantal": 2,
-      "categorie": "reactie",
-      "titel": "Uno-Reverse",
-      "plaatje": "↪️",
-      "subtype": "",
-      "trigger": "iemand een cadeau van jou wil pakken.",
-      "tekst": "Wijs iemand anders aan. Die persoon geeft het cadeau in plaats van jij."
     },
     {
       "aantal": 2,
@@ -177,7 +177,7 @@
       "plaatje": "🔒",
       "subtype": "Monopoly",
       "trigger": null,
-      "tekst": "Sla 2 beurten over. Zolang je vastzit, mag niemand cadeaus van je pakken."
+      "tekst": "Je zit vast. Op je beurt gooi je om vrij te komen: bij een <b>1 of 6</b> ben je vrij (je trekt die beurt geen kaart).<br>Zolang je vastzit, mag niemand cadeaus van je pakken."
     },
     {
       "aantal": 3,
@@ -274,9 +274,9 @@
       "categorie": "gok",
       "titel": "Alles of Niets",
       "plaatje": "🎲",
-      "subtype": "Overkant",
+      "subtype": "Links of Rechts",
       "trigger": null,
-      "tekst": "<b>Waag een gok! Gooi nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan de persoon tegenover je.</div><div class='roll hi'><span>4–6</span>Pak 2 van de persoon tegenover je.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div>"
+      "tekst": "<b>Waag een gok! Kies eerst: links of rechts. Gooi dan nog een keer.</b><div class='roll lo'><span>1–3</span>Geef 1 aan de buur die je koos.</div><div class='roll hi'><span>4–6</span>Pak 2 van de buur die je koos.</div><div class='note'>Durf je niet? Geef deze kaart aan iemand anders.</div>"
     },
     {
       "aantal": 1,
@@ -434,11 +434,11 @@
     {
       "aantal": 1,
       "categorie": "ontvangen",
-      "titel": "Van de Overkant",
+      "titel": "Links of Rechts",
       "plaatje": "🧸",
       "subtype": "",
       "trigger": null,
-      "tekst": "Pak een cadeau van de persoon tegenover je."
+      "tekst": "Pak een cadeau van de persoon links óf rechts van je. Jij kiest."
     },
     {
       "aantal": 1,
@@ -513,16 +513,7 @@
       "tekst": "Geef een cadeau aan de persoon rechts van je."
     },
     {
-      "aantal": 1,
-      "categorie": "geven",
-      "titel": "Naar de Overkant",
-      "plaatje": "❄️",
-      "subtype": "",
-      "trigger": null,
-      "tekst": "Geef een cadeau aan de persoon tegenover je."
-    },
-    {
-      "aantal": 1,
+      "aantal": 2,
       "categorie": "geven",
       "titel": "Vrije Keus",
       "plaatje": "💝",
@@ -585,16 +576,7 @@
       "tekst": "Geef een cadeau aan de organisator. Bedankt voor het regelen!"
     },
     {
-      "aantal": 1,
-      "categorie": "ruilen",
-      "titel": "Ruil Overkant",
-      "plaatje": "🔀",
-      "subtype": "",
-      "trigger": null,
-      "tekst": "Ruil een cadeau met de persoon tegenover je."
-    },
-    {
-      "aantal": 1,
+      "aantal": 2,
       "categorie": "ruilen",
       "titel": "Ruil Vrij",
       "plaatje": "🤲",
