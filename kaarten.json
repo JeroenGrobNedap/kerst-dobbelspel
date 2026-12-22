@@ -104,8 +104,8 @@
       "titel": "Hinderlaag",
       "plaatje": "🏹",
       "subtype": "Risk",
-      "trigger": "iemand een cadeau van jou wil pakken, of een Aanval of Belegering op jou doet.",
-      "tekst": "<b>Pakken:</b> gooi. Bij 4–6 gaat het niet door.<br><b>Aanval:</b> jij gooit 2 keer, de hoogste telt.<br><b>Belegering:</b> de ander gooit 2 keer in plaats van 3."
+      "trigger": "iemand een cadeau van jou wil pakken (ook met Aanval of Belegering).",
+      "tekst": "Gooi. Bij <b>4–6</b> gaat het niet door."
     },
     {
       "aantal": 2,
